@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@source "../index.html";
+@source "../app.js";
+@source "../404.html";
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  background-color: #0A0A0A;
+  color: #D4D4D4;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Accessible color filter selection & keyboard focus */
+.color-checkbox:checked + .color-label {
+  border-color: #CCFF00;
+  background-color: #161616;
+  color: #CCFF00;
+  font-weight: 700;
+}
+
+.color-checkbox:focus-visible + .color-label {
+  outline: 2px solid #CCFF00;
+  outline-offset: 2px;
+}
+
+/* Prevent horizontal overflow in kit grid cards */
+#kit-grid > article {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+#kit-grid img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Native dialog modal backdrop */
+dialog#kit-modal {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #D4D4D4;
+  max-width: min(92vw, 900px);
+  width: 100%;
+  margin: auto;
+}
+
+dialog#kit-modal::backdrop {
+  background: rgba(0, 0, 0, 0.84);
+  backdrop-filter: blur(4px);
+}
+
+/* Kit & Hue Matcher swatch classes (keeps CSP style-src 'self' strict) */
+.swatch-red { background-color: #DC2626; }
+.swatch-yellow { background-color: #FBBF24; }
+.swatch-blue { background-color: #2563EB; }
+.swatch-green { background-color: #059669; }
+.swatch-black { background-color: #0A0A0A; border: 1px solid #525252; }
+.swatch-white { background-color: #FAFAFA; border: 1px solid #525252; }
+.swatch-orange { background-color: #F97316; }
+.swatch-purple { background-color: #9333EA; }
+.swatch-gray { background-color: #737373; }
+
+.hm-charcoal { background-color: #27272A; border: 1px solid #525252; }
+.hm-ecru { background-color: #F5F5F0; border: 1px solid #525252; }
+.hm-obsidian { background-color: #18181B; border: 1px solid #525252; }
+.hm-indigo { background-color: #1E293B; border: 1px solid #475569; }
+.hm-stone { background-color: #D6D3D1; border: 1px solid #78716C; }
+.hm-white { background-color: #FAFAFA; border: 1px solid #525252; }
+.hm-olive { background-color: #4D5D3B; border: 1px solid #788864; }
+.hm-navy { background-color: #172554; border: 1px solid #3B82F6; }
+.hm-khaki { background-color: #A8A29E; border: 1px solid #78716C; }
+.hm-gum { background-color: #92623A; border: 1px solid #B07D52; }
+.hm-silver { background-color: #A1A1AA; border: 1px solid #71717A; }
+.hm-cream { background-color: #E7E5E4; border: 1px solid #78716C; }
+.hm-burgundy { background-color: #7F1D1D; border: 1px solid #B91C1C; }
+.hm-graphite { background-color: #3F3F46; border: 1px solid #71717A; }
+
+/* Industrial slim scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0A0A0A; }
+::-webkit-scrollbar-thumb { background: #262626; }
+::-webkit-scrollbar-thumb:hover { background: #CCFF00; }

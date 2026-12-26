@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kithue.vercel.app/sitemap.xml

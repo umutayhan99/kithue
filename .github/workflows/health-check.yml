@@ -1,0 +1,91 @@
+name: Catalogue Health Check
+
+on:
+  schedule:
+    - cron: '0 8 * * 1'
+  workflow_dispatch:
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify kit image_url and store_url entries
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          node --input-type=module <<'EOF'
+          const url = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
+          const key = process.env.SUPABASE_ANON_KEY || '';
+          if (!url || !key) {
+            console.error('Missing SUPABASE_URL or SUPABASE_ANON_KEY repository secrets.');
+            process.exit(1);
+          }
+
+          const res = await fetch(`${url}/rest/v1/kits?select=id,team_name,image_url,store_url&order=id.asc`, {
+            headers: { apikey: key }
+          });
+          if (!res.ok) {
+            console.error(`Supabase query failed: HTTP ${res.status}`);
+            process.exit(1);
+          }
+
+          const kits = await res.json();
+          let brokenImages = 0;
+          let base64Images = 0;
+          let trackingLinks = 0;
+          let badStoreLinks = 0;
+
+          async function checkUrl(target) {
+            try {
+              const head = await fetch(target, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(8000) });
+              if (head.ok) return { ok: true, status: head.status };
+              const get = await fetch(target, { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(8000) });
+              return { ok: get.ok, status: get.status };
+            } catch (err) {
+              return { ok: false, status: err.cause?.code || err.name || 'ERR' };
+            }
+          }
+
+          for (const kit of kits) {
+            const label = `#${kit.id} ${(kit.team_name || '').trim()}`;
+            if (!kit.image_url) {
+              brokenImages++;
+              console.log(`[IMG MISSING] ${label}`);
+            } else if (kit.image_url.startsWith('data:')) {
+              base64Images++;
+              console.log(`[IMG BASE64]  ${label} (${kit.image_url.length} chars)`);
+            } else {
+              const r = await checkUrl(kit.image_url);
+              if (!r.ok) {
+                brokenImages++;
+                console.log(`[IMG BROKEN]  ${label} -> ${r.status} (${kit.image_url})`);
+              }
+            }
+
+            if (!kit.store_url || !kit.store_url.startsWith('https://')) {
+              badStoreLinks++;
+              console.log(`[STORE BAD]   ${label} -> ${kit.store_url}`);
+            } else {
+              if (/[?&]srsltid=/.test(kit.store_url)) {
+                trackingLinks++;
+                console.log(`[STORE TRACK] ${label} contains srsltid param`);
+              }
+              const r = await checkUrl(kit.store_url);
+              if (!r.ok) {
+                console.log(`[STORE WARN]  ${label} -> ${r.status} (${kit.store_url})`);
+              }
+            }
+          }
+
+          console.log('--- Summary ---');
+          console.log(`Total kits: ${kits.length}`);
+          console.log(`Broken images: ${brokenImages}`);
+          console.log(`Base64 images: ${base64Images}`);
+          console.log(`Tracking params (srsltid): ${trackingLinks}`);
+          console.log(`Invalid store URLs: ${badStoreLinks}`);
+
+          if (brokenImages > 0 || badStoreLinks > 0) {
+            process.exit(1);
+          }
+          EOF
