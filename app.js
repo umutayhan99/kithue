@@ -211,7 +211,7 @@
       favAriaAdd: 'favorilere ekle',
       favAriaRemove: 'favorilerden çıkar',
       outfitPreviewTitle: 'Önerilen kombin paleti',
-      telemetryFmt: (kits, clubs) => `ARCHIVE // ARC-01 // ${kits} FORMA // ${clubs} KULÜP // 06 LİG`
+      telemetryFmt: (kits, clubs) => `ARCHIVE // ARC-02 // ${kits} FORMA // ${clubs} KULÜP // 06 LİG`
     },
     en: {
       navCatalogue: 'CATALOGUE',
@@ -267,7 +267,7 @@
       favAriaAdd: 'add to favorites',
       favAriaRemove: 'remove from favorites',
       outfitPreviewTitle: 'Suggested outfit palette',
-      telemetryFmt: (kits, clubs) => `ARCHIVE // ARC-01 // ${kits} KITS // ${clubs} CLUBS // 06 LEAGUES`
+      telemetryFmt: (kits, clubs) => `ARCHIVE // ARC-02 // ${kits} KITS // ${clubs} CLUBS // 06 LEAGUES`
     }
   };
 
