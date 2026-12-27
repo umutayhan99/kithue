@@ -195,6 +195,17 @@
       card3Desc: 'Stadyum teraslarından günlük sokak modasına (blokecore) taşınan formalar, modern şehir giyiminin en karakteristik parçaları arasında yer alır.',
       linkCat: 'FORMA KATALOĞU',
       linkTop: 'YUKARI DÖN ↑',
+      leagueArchivesTitle: 'LİG ARŞİVLERİ',
+      faqEyebrow: 'ARCHIVE // FAQ',
+      faqMainTitle: 'SIKÇA SORULAN SORULAR',
+      faq1Q: 'KITHUE nedir ve nasıl çalışır?',
+      faq1A: 'KITHUE; Trendyol Süper Lig, Premier League, La Liga, Serie A, Bundesliga ve Ligue 1 olmak üzere 6 büyük ligden 96 futbol formasını baskın renk matrisine göre kataloglayan bağımsız dijital bir lookbook ve blokecore arşividir.',
+      faq2Q: 'Formalar resmi mağazalardan mı veriliyor?',
+      faq2A: 'Evet. KITHUE doğrudan satış yapmaz; her karttaki mağaza bağlantısı takip parametreleri (srsltid, utm_*) temizlenmiş şekilde doğrudan kulüplerin veya üreticilerin resmi HTTPS mağazalarına yönlendirir.',
+      faq3Q: 'Hue Matcher kombin paleti nasıl kullanılır?',
+      faq3A: 'Herhangi bir forma kartına tıklayarak açılan detay penceresinde formanın baskın rengine göre hazırlanmış pantolon, ayakkabı ve dış giyim renk eşleşmelerini (Hex kodlarıyla) görebilirsin.',
+      faq4Q: 'Aynı anda birden fazla renge göre filtreleme yapabilir miyim?',
+      faq4A: 'Evet. Üst filtre çubuğundan birden çok renk seçip VEYA / VE anahtarını kullanarak seçili renklerden herhangi birini veya tamamını taşıyan formaları anında listeleyebilirsin.',
       footerLegal: '© 2026 KITHUE. Bağımsız dijital lookbook. Dış bağlantılar kulüplerin resmi mağazalarına yönlendirir.',
       storeBtn: 'MAĞAZA ↗',
       modalStoreBtn: 'RESMİ MAĞAZAYA GİT ↗',
@@ -251,6 +262,17 @@
       card3Desc: 'Migrating from stadium terraces to everyday streetwear (blokecore), football shirts stand as staple pieces of contemporary urban style.',
       linkCat: 'KIT CATALOGUE',
       linkTop: 'BACK TO TOP ↑',
+      leagueArchivesTitle: 'LEAGUE ARCHIVES',
+      faqEyebrow: 'ARCHIVE // FAQ',
+      faqMainTitle: 'FREQUENTLY ASKED QUESTIONS',
+      faq1Q: 'What is KITHUE and how does it work?',
+      faq1A: 'KITHUE is an independent digital football kit archive and blokecore lookbook indexing 96 shirts across 6 major leagues (Süper Lig, Premier League, La Liga, Serie A, Bundesliga, and Ligue 1) by dominant color harmony.',
+      faq2Q: 'Do store links go to official club shops?',
+      faq2A: 'Yes. KITHUE does not sell jerseys directly. Every store link redirects to official club or brand HTTPS stores with tracking parameters (srsltid, utm_*) stripped.',
+      faq3Q: 'How does the Hue Matcher outfit palette work?',
+      faq3A: 'Click any shirt card to open the detail drawer and view balanced streetwear pairings for bottoms, footwear, and outerwear anchored to the shirt’s dominant hue with hex codes.',
+      faq4Q: 'Can I filter by multiple jersey colors at once?',
+      faq4A: 'Yes. Select multiple color dots in the floating filter dock and toggle OR / AND to show shirts matching any or all selected hues.',
       footerLegal: '© 2026 KITHUE. Independent digital lookbook. Outbound links redirect to official club stores.',
       storeBtn: 'STORE ↗',
       modalStoreBtn: 'VISIT OFFICIAL STORE ↗',
@@ -325,10 +347,12 @@
     }
   }
 
+  const VALID_COLORS = new Set(Object.keys(COLOR_META));
+  const VALID_LEAGUES = new Set([...MAIN_LEAGUES, 'other']);
+
   function sanitizeImageUrl(rawUrl) {
     if (!rawUrl) return FALLBACK_KIT_SVG;
     const trimmed = String(rawUrl).trim();
-    if (trimmed.startsWith('data:image/')) return trimmed;
     try {
       const parsed = new URL(trimmed);
       if (parsed.protocol !== 'https:') return FALLBACK_KIT_SVG;
@@ -587,11 +611,13 @@
     const params = new URLSearchParams(window.location.search);
     const q = params.get('q');
     const searchInput = document.getElementById('search-input');
-    if (q && searchInput) searchInput.value = q;
+    if (q && searchInput) searchInput.value = q.slice(0, 120);
 
     const colorsParam = params.get('colors');
     if (colorsParam) {
-      const selected = new Set(colorsParam.split(',').map((s) => s.trim().toLowerCase()));
+      const selected = new Set(
+        colorsParam.split(',').map((s) => s.trim().toLowerCase()).filter((c) => VALID_COLORS.has(c))
+      );
       document.querySelectorAll('.filter-color').forEach((cb) => {
         cb.checked = selected.has(cb.value.toLowerCase());
       });
@@ -603,7 +629,9 @@
 
     const leaguesParam = params.get('leagues');
     if (leaguesParam) {
-      const selected = new Set(leaguesParam.split(',').map((s) => s.trim().toLowerCase()));
+      const selected = new Set(
+        leaguesParam.split(',').map((s) => s.trim().toLowerCase()).filter((lg) => VALID_LEAGUES.has(lg))
+      );
       document.querySelectorAll('.filter-league').forEach((cb) => {
         cb.checked = selected.has(cb.value.toLowerCase());
       });
@@ -822,6 +850,17 @@
 
     setText('link-cat', dict.linkCat);
     setText('link-top', dict.linkTop);
+    setText('footer-leagues-title', dict.leagueArchivesTitle);
+    setText('faq-eyebrow', dict.faqEyebrow);
+    setText('faq-main-title', dict.faqMainTitle);
+    setText('faq-q1', dict.faq1Q);
+    setText('faq-a1', dict.faq1A);
+    setText('faq-q2', dict.faq2Q);
+    setText('faq-a2', dict.faq2A);
+    setText('faq-q3', dict.faq3Q);
+    setText('faq-a3', dict.faq3A);
+    setText('faq-q4', dict.faq4Q);
+    setText('faq-a4', dict.faq4A);
     setText('footer-legal', dict.footerLegal);
 
     setText('modal-colors-title', dict.modalColorsTitle);
@@ -920,7 +959,7 @@
     state.leagues.forEach((lg) => {
       const langAttr = (lg !== 'superlig' && lg !== 'other') ? 'en' : currentLang;
       addChip(formatLeagueName(lg, currentLang, false), () => {
-        const cb = document.querySelector(`.filter-league[value="${lg}"]`);
+        const cb = Array.from(document.querySelectorAll('.filter-league')).find((el) => el.value === lg);
         if (cb) cb.checked = false;
         renderGrid();
       }, langAttr);
@@ -1458,10 +1497,11 @@
       }
 
       const selectCols = 'id,team_name,kit_name,league,season,color,image_url,store_url';
-      const response = await fetch(`${SUPABASE_URL}/rest/v1/kits?select=${selectCols}&order=id.asc`, {
-        method: 'GET',
-        headers
-      });
+      const fetchOpts = { method: 'GET', headers };
+      if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+        fetchOpts.signal = AbortSignal.timeout(12000);
+      }
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/kits?select=${selectCols}&order=id.asc`, fetchOpts);
 
       if (!response.ok) {
         const errBody = await response.text();

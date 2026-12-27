@@ -3,26 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KITHUE — Football Kit Archive &amp; Terrace Culture</title>
-  <meta name="description" content="Doğrudan tribün estetiğine ve renk uyumuna odaklanan bağımsız futbol forması arşivi ve sokak stili dijital lookbook.">
+  <title>KITHUE — Futbol Forması Arşivi &amp; Blokecore Renk Kataloğu</title>
+  <meta name="description" content="Süper Lig, Premier League, La Liga, Serie A, Bundesliga ve Ligue 1'den 96 futbol formasını renge göre filtrele, blokecore kombin paletini ve resmi mağaza linkini bul.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#0B0B0D">
   <link rel="canonical" href="https://kithue.vercel.app/">
+  <link rel="alternate" hreflang="tr" href="https://kithue.vercel.app/">
+  <link rel="alternate" hreflang="en" href="https://kithue.vercel.app/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://kithue.vercel.app/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KITHUE">
   <meta property="og:url" content="https://kithue.vercel.app/">
-  <meta property="og:title" content="KITHUE — Football Kit Archive &amp; Terrace Culture">
-  <meta property="og:description" content="Doğrudan tribün estetiğine ve renk uyumuna odaklanan bağımsız futbol forması arşivi ve sokak stili dijital lookbook.">
-  <meta property="og:image" content="https://kithue.vercel.app/og-image.png">
+  <meta property="og:title" content="KITHUE — Futbol Forması Arşivi &amp; Blokecore Renk Kataloğu">
+  <meta property="og:description" content="Süper Lig, Premier League, La Liga, Serie A, Bundesliga ve Ligue 1'den 96 futbol formasını renge göre filtrele, blokecore kombin paletini ve resmi mağaza linkini bul.">
+  <meta property="og:image" content="https://kithue.vercel.app/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KITHUE ARC 02 — Futbol Forması Arşivi ve Blokecore Renk Kataloğu">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="KITHUE — Football Kit Archive &amp; Terrace Culture">
-  <meta name="twitter:description" content="Doğrudan tribün estetiğine ve renk uyumuna odaklanan bağımsız futbol forması arşivi ve sokak stili dijital lookbook.">
-  <meta name="twitter:image" content="https://kithue.vercel.app/og-image.png">
+  <meta name="twitter:title" content="KITHUE — Futbol Forması Arşivi &amp; Blokecore Renk Kataloğu">
+  <meta name="twitter:description" content="6 büyük ligden 96 futbol formasını renge göre filtrele, Hue Matcher kombin paletini ve resmi mağaza linkini bul.">
+  <meta name="twitter:image" content="https://kithue.vercel.app/og-image.png?v=2">
+  <meta name="twitter:image:alt" content="KITHUE ARC 02 — Futbol Forması Arşivi ve Blokecore Renk Kataloğu">
 
   <!-- Strict CSP (no 'unsafe-inline') -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://ixghigqqpackccgyohac.supabase.co; object-src 'none'; base-uri 'self';">
@@ -33,16 +42,96 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 
   <!-- Compiled Tailwind CSS v4 (cache-busted) -->
-  <link rel="stylesheet" href="./styles.css?v=20261227b">
+  <link rel="stylesheet" href="./styles.css?v=20261227d">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "KITHUE",
-    "url": "https://kithue.vercel.app/",
-    "description": "Independent digital football kit archive and terrace culture lookbook indexed by color harmony and official club stores.",
-    "inLanguage": ["tr", "en"]
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://kithue.vercel.app/#organization",
+        "name": "KITHUE",
+        "url": "https://kithue.vercel.app/",
+        "logo": "https://kithue.vercel.app/og-image.png?v=2"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://kithue.vercel.app/#website",
+        "name": "KITHUE",
+        "url": "https://kithue.vercel.app/",
+        "description": "Süper Lig, Premier League, La Liga, Serie A, Bundesliga ve Ligue 1'den 96 futbol formasını renge göre filtreleyen bağımsız blokecore ve forma arşivi.",
+        "inLanguage": ["tr", "en"],
+        "publisher": { "@id": "https://kithue.vercel.app/#organization" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://kithue.vercel.app/?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://kithue.vercel.app/#collection",
+        "name": "KITHUE — Futbol Forması Arşivi ve Renk Kataloğu",
+        "url": "https://kithue.vercel.app/",
+        "isPartOf": { "@id": "https://kithue.vercel.app/#website" },
+        "inLanguage": "tr",
+        "mainEntity": {
+          "@type": "ItemList",
+          "name": "Avrupa ve Türkiye Lig Forma Arşivleri",
+          "numberOfItems": 6,
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Trendyol Süper Lig Formaları", "url": "https://kithue.vercel.app/lig/super-lig" },
+            { "@type": "ListItem", "position": 2, "name": "Premier League Formaları", "url": "https://kithue.vercel.app/lig/premier-league" },
+            { "@type": "ListItem", "position": 3, "name": "La Liga Formaları", "url": "https://kithue.vercel.app/lig/la-liga" },
+            { "@type": "ListItem", "position": 4, "name": "Serie A Formaları", "url": "https://kithue.vercel.app/lig/serie-a" },
+            { "@type": "ListItem", "position": 5, "name": "Bundesliga Formaları", "url": "https://kithue.vercel.app/lig/bundesliga" },
+            { "@type": "ListItem", "position": 6, "name": "Ligue 1 Formaları", "url": "https://kithue.vercel.app/lig/ligue-1" }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://kithue.vercel.app/#faq-schema",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "KITHUE nedir ve nasıl çalışır?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "KITHUE; Trendyol Süper Lig, Premier League, La Liga, Serie A, Bundesliga ve Ligue 1 olmak üzere 6 büyük ligden 96 futbol formasını baskın renk matrisine göre kataloglayan bağımsız dijital bir lookbook ve blokecore arşividir."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Formalar resmi mağazalardan mı veriliyor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Evet. KITHUE doğrudan satış yapmaz; her karttaki mağaza bağlantısı takip parametreleri (srsltid, utm_*) temizlenmiş şekilde doğrudan kulüplerin veya üreticilerin resmi HTTPS mağazalarına yönlendirir."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Hue Matcher kombin paleti nasıl kullanılır?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Herhangi bir forma kartına tıklayarak açılan detay penceresinde formanın baskın rengine göre hazırlanmış pantolon, ayakkabı ve dış giyim renk eşleşmelerini (Hex kodlarıyla) görebilirsin."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Aynı anda birden fazla renge göre filtreleme yapabilir miyim?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Evet. Üst filtre çubuğundan birden çok renk seçip VEYA / VE anahtarını kullanarak seçili renklerden herhangi birini veya tamamını taşıyan formaları anında listeleyebilirsin."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -329,6 +418,19 @@
         <p id="loading-text" class="font-mono-tech text-xs text-neutral-400 col-span-full uppercase tracking-widest py-10">
           [SYS] KITHUE ARŞİVİ BULUTTAN SENKRONİZE EDİLİYOR...
         </p>
+        <noscript>
+          <div class="col-span-full rounded-2xl border border-[#24242E] bg-[#121216] p-6 space-y-4">
+            <p class="text-sm text-neutral-300">İnteraktif renk filtresi JavaScript gerektirir. Statik lig arşivlerine doğrudan göz atabilirsiniz:</p>
+            <ul class="flex flex-wrap gap-3 font-mono-tech text-xs uppercase tracking-wider">
+              <li><a href="/lig/super-lig" class="text-[#CCFF00] hover:underline">Trendyol Süper Lig Formaları (21)</a></li>
+              <li><a href="/lig/premier-league" lang="en" class="text-[#CCFF00] hover:underline">Premier League Formaları (15)</a></li>
+              <li><a href="/lig/la-liga" lang="en" class="text-[#CCFF00] hover:underline">La Liga Formaları (15)</a></li>
+              <li><a href="/lig/serie-a" lang="en" class="text-[#CCFF00] hover:underline">Serie A Formaları (15)</a></li>
+              <li><a href="/lig/bundesliga" lang="en" class="text-[#CCFF00] hover:underline">Bundesliga Formaları (15)</a></li>
+              <li><a href="/lig/ligue-1" lang="en" class="text-[#CCFF00] hover:underline">Ligue 1 Formaları (15)</a></li>
+            </ul>
+          </div>
+        </noscript>
       </div>
 
       <!-- Empty state -->
@@ -398,22 +500,94 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="bg-[#08080A] px-4 sm:px-6 lg:px-10 py-8 sm:py-10 text-xs text-neutral-400">
-    <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-      <div class="space-y-1.5">
-        <span lang="en" class="text-white font-bold tracking-[0.2em] uppercase block">KITHUE ARCHIVE</span>
-        <p id="footer-legal" class="text-[11px] text-neutral-400">
-          © 2026 KITHUE. Bağımsız dijital lookbook. Dış bağlantılar kulüplerin resmi mağazalarına yönlendirir.
-        </p>
+  <!-- FAQ SECTION (native accessible <details>, matches FAQPage JSON-LD) -->
+  <section id="faq" class="w-full bg-[#0B0B0D] border-b border-[#1A1A22] py-14 sm:py-20">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+      <div class="space-y-2 border-b border-[#1E1E26] pb-6">
+        <span id="faq-eyebrow" lang="en" class="font-mono-tech text-[11px] text-[#CCFF00] uppercase tracking-[0.2em] block">
+          ARCHIVE // FAQ
+        </span>
+        <h2 id="faq-main-title" class="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
+          SIKÇA SORULAN SORULAR
+        </h2>
       </div>
-      <div class="flex items-center gap-6 font-mono-tech text-[11px] uppercase tracking-wider">
-        <a href="#catalogue" id="link-cat" class="text-neutral-300 hover:text-[#CCFF00] transition-colors">
-          FORMA KATALOĞU
-        </a>
-        <button type="button" id="link-top" class="text-[#CCFF00] hover:underline cursor-pointer uppercase">
-          YUKARI DÖN ↑
-        </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <details class="faq-item rounded-2xl border border-[#22222A] bg-[#121216] px-6 py-5 transition-colors">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer text-sm font-bold text-white uppercase tracking-wide">
+            <span id="faq-q1">KITHUE nedir ve nasıl çalışır?</span>
+            <span class="faq-plus font-mono-tech text-lg text-neutral-400 shrink-0" aria-hidden="true">+</span>
+          </summary>
+          <p id="faq-a1" class="pt-3 text-xs sm:text-sm text-neutral-400 leading-relaxed">
+            KITHUE; Trendyol Süper Lig, Premier League, La Liga, Serie A, Bundesliga ve Ligue 1 olmak üzere 6 büyük ligden 96 futbol formasını baskın renk matrisine göre kataloglayan bağımsız dijital bir lookbook ve blokecore arşividir.
+          </p>
+        </details>
+
+        <details class="faq-item rounded-2xl border border-[#22222A] bg-[#121216] px-6 py-5 transition-colors">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer text-sm font-bold text-white uppercase tracking-wide">
+            <span id="faq-q2">Formalar resmi mağazalardan mı veriliyor?</span>
+            <span class="faq-plus font-mono-tech text-lg text-neutral-400 shrink-0" aria-hidden="true">+</span>
+          </summary>
+          <p id="faq-a2" class="pt-3 text-xs sm:text-sm text-neutral-400 leading-relaxed">
+            Evet. KITHUE doğrudan satış yapmaz; her karttaki mağaza bağlantısı takip parametreleri (srsltid, utm_*) temizlenmiş şekilde doğrudan kulüplerin veya üreticilerin resmi HTTPS mağazalarına yönlendirir.
+          </p>
+        </details>
+
+        <details class="faq-item rounded-2xl border border-[#22222A] bg-[#121216] px-6 py-5 transition-colors">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer text-sm font-bold text-white uppercase tracking-wide">
+            <span id="faq-q3">Hue Matcher kombin paleti nasıl kullanılır?</span>
+            <span class="faq-plus font-mono-tech text-lg text-neutral-400 shrink-0" aria-hidden="true">+</span>
+          </summary>
+          <p id="faq-a3" class="pt-3 text-xs sm:text-sm text-neutral-400 leading-relaxed">
+            Herhangi bir forma kartına tıklayarak açılan detay penceresinde formanın baskın rengine göre hazırlanmış pantolon, ayakkabı ve dış giyim renk eşleşmelerini (Hex kodlarıyla) görebilirsin.
+          </p>
+        </details>
+
+        <details class="faq-item rounded-2xl border border-[#22222A] bg-[#121216] px-6 py-5 transition-colors">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer text-sm font-bold text-white uppercase tracking-wide">
+            <span id="faq-q4">Aynı anda birden fazla renge göre filtreleme yapabilir miyim?</span>
+            <span class="faq-plus font-mono-tech text-lg text-neutral-400 shrink-0" aria-hidden="true">+</span>
+          </summary>
+          <p id="faq-a4" class="pt-3 text-xs sm:text-sm text-neutral-400 leading-relaxed">
+            Evet. Üst filtre çubuğundan birden çok renk seçip VEYA / VE anahtarını kullanarak seçili renklerden herhangi birini veya tamamını taşıyan formaları anında listeleyebilirsin.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#08080A] px-4 sm:px-6 lg:px-10 py-10 text-xs text-neutral-400">
+    <div class="max-w-[1440px] mx-auto space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-[#191920]">
+        <span id="footer-leagues-title" class="font-mono-tech text-[10px] text-[#CCFF00] uppercase tracking-[0.18em] shrink-0">
+          LİG ARŞİVLERİ
+        </span>
+        <nav aria-label="Lig arşivleri" class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono-tech text-[11px] uppercase tracking-wider">
+          <a href="/lig/super-lig" class="text-neutral-300 hover:text-[#CCFF00] transition-colors">Süper Lig</a>
+          <a href="/lig/premier-league" lang="en" class="text-neutral-300 hover:text-[#CCFF00] transition-colors">Premier League</a>
+          <a href="/lig/la-liga" lang="en" class="text-neutral-300 hover:text-[#CCFF00] transition-colors">La Liga</a>
+          <a href="/lig/serie-a" lang="en" class="text-neutral-300 hover:text-[#CCFF00] transition-colors">Serie A</a>
+          <a href="/lig/bundesliga" lang="en" class="text-neutral-300 hover:text-[#CCFF00] transition-colors">Bundesliga</a>
+          <a href="/lig/ligue-1" lang="en" class="text-neutral-300 hover:text-[#CCFF00] transition-colors">Ligue 1</a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        <div class="space-y-1.5">
+          <span lang="en" class="text-white font-bold tracking-[0.2em] uppercase block">KITHUE ARCHIVE</span>
+          <p id="footer-legal" class="text-[11px] text-neutral-400">
+            © 2026 KITHUE. Bağımsız dijital lookbook. Dış bağlantılar kulüplerin resmi mağazalarına yönlendirir.
+          </p>
+        </div>
+        <div class="flex items-center gap-6 font-mono-tech text-[11px] uppercase tracking-wider">
+          <a href="#catalogue" id="link-cat" class="text-neutral-300 hover:text-[#CCFF00] transition-colors">
+            FORMA KATALOĞU
+          </a>
+          <button type="button" id="link-top" class="text-[#CCFF00] hover:underline cursor-pointer uppercase">
+            YUKARI DÖN ↑
+          </button>
+        </div>
       </div>
     </div>
   </footer>
@@ -433,7 +607,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 overflow-y-auto">
         <div id="modal-stage" class="jersey-stage stage-glow-black border-b md:border-b-0 md:border-r border-[#1E1E26] aspect-[4/5] md:aspect-auto flex items-end justify-center overflow-hidden px-6 pt-8 pb-[52px]">
-          <img id="modal-img" src="" alt="" class="jersey-cutout-img w-full h-full object-contain object-bottom max-h-[50vh] md:max-h-[62vh]">
+          <img id="modal-img" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E" alt="" class="jersey-cutout-img w-full h-full object-contain object-bottom max-h-[50vh] md:max-h-[62vh]">
           <div class="pedestal-wrap pedestal-wrap-modal" aria-hidden="true">
             <div class="pedestal-top"></div>
             <div class="pedestal-front"></div>
@@ -479,6 +653,6 @@
     </div>
   </dialog>
 
-  <script src="./app.js?v=20261227c" defer></script>
+  <script src="./app.js?v=20261227d" defer></script>
 </body>
 </html>

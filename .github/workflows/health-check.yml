@@ -5,9 +5,12 @@ on:
     - cron: '0 8 * * 1'
   workflow_dispatch:
 
+permissions: {}
+
 jobs:
   check-links:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Verify kit image_url and store_url entries
         env:

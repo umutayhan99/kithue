@@ -2,6 +2,7 @@
 @source "../index.html";
 @source "../app.js";
 @source "../404.html";
+@source "../lig/*.html";
 
 html, body {
   max-width: 100%;
@@ -333,6 +334,28 @@ dialog#kit-modal::backdrop {
 .hm-cream { background-color: #E7E5E4; border: 1px solid #78716C; }
 .hm-burgundy { background-color: #7F1D1D; border: 1px solid #B91C1C; }
 .hm-graphite { background-color: #3F3F46; border: 1px solid #71717A; }
+
+/* Accessible native FAQ disclosure styling */
+details.faq-item summary {
+  list-style: none;
+}
+
+details.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+details.faq-item .faq-plus {
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+details.faq-item[open] .faq-plus {
+  transform: rotate(45deg);
+  color: #CCFF00;
+}
+
+details.faq-item[open] {
+  border-color: rgba(204, 255, 0, 0.35);
+}
 
 /* Industrial slim scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }

@@ -1,0 +1,22 @@
+# KITHUE — Futbol Forması Arşivi & Blokecore Renk Kataloğu
+
+> Independent bilingual (TR/EN) digital football kit archive and terrace culture (blokecore) lookbook indexing 96 shirts across 90 clubs and 6 major European leagues by dominant color harmony and direct official club store links.
+
+- Home / Interactive Catalogue: https://kithue.vercel.app/
+- English View: https://kithue.vercel.app/?lang=en
+- Archive Edition: ARC // 02
+- Sitemap: https://kithue.vercel.app/sitemap.xml
+
+## League Archives
+- [Trendyol Süper Lig Formaları (21 forma)](https://kithue.vercel.app/lig/super-lig): Galatasaray, Beşiktaş, Fenerbahçe, Trabzonspor, Başakşehir, Samsunspor, Eyüpspor ve diğer Süper Lig kulüpleri.
+- [Premier League Formaları (15 forma)](https://kithue.vercel.app/lig/premier-league): Liverpool, Arsenal, Manchester City, Chelsea, Manchester United, Tottenham, Newcastle United ve ilk 15 kulüp.
+- [La Liga Formaları (15 forma)](https://kithue.vercel.app/lig/la-liga): Real Madrid, Barcelona, Atlético Madrid, Athletic Club, Valencia, Real Sociedad ve ilk 15 kulüp.
+- [Serie A Formaları (15 forma)](https://kithue.vercel.app/lig/serie-a): Inter, Milan, Juventus, Napoli, Roma, Lazio, Fiorentina, Atalanta ve ilk 15 kulüp.
+- [Bundesliga Formaları (15 forma)](https://kithue.vercel.app/lig/bundesliga): Bayern München, Borussia Dortmund, Bayer Leverkusen, RB Leipzig, Eintracht Frankfurt ve ilk 15 kulüp.
+- [Ligue 1 Formaları (15 forma)](https://kithue.vercel.app/lig/ligue-1): Paris Saint-Germain, Olympique de Marseille, AS Monaco, LOSC Lille, Olympique Lyonnais ve ilk 15 kulüp.
+
+## Key Features
+- 8-color matrix filter (Red, Orange, Yellow, Green, Blue, Purple, White, Black) with OR / AND (`VEYA / VE`) intersection logic.
+- Hue Matcher outfit palette drawer pairing each shirt's dominant color with bottoms, footwear, and outerwear hex codes.
+- Clean official HTTPS store links (tracking parameters such as `srsltid` and `utm_*` stripped).
+- Shareable URL query state (`?q=&colors=&mode=&leagues=&sort=&fav=&lang=`).

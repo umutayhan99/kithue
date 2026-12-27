@@ -13,6 +13,18 @@
           "value": "nosniff"
         },
         {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "X-DNS-Prefetch-Control",
+          "value": "on"
+        },
+        {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
         },
@@ -27,7 +39,7 @@
       ]
     },
     {
-      "source": "/(styles\\.css|app\\.js)",
+      "source": "/(styles\\.css|app\\.js|sitemap\\.xml|robots\\.txt|llms\\.txt)",
       "headers": [
         {
           "key": "Cache-Control",
