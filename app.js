@@ -1,4 +1,4 @@
-/* KITHUE — Core Application Engine */
+/* KITHUE — Dark Bento Stadium HUD v2 Engine */
 (() => {
   'use strict';
 
@@ -8,18 +8,19 @@
   const STORAGE_FAV_KEY = 'kithue_favorites';
   const MAIN_LEAGUES = ['superlig', 'premierleague', 'laliga', 'seriea', 'bundesliga', 'ligue1'];
   const TRACKING_PARAMS = ['srsltid', 'fbclid', 'gclid', 'mc_cid', 'mc_eid'];
+  const SPOTLIGHT_TEAMS = ['Liverpool', 'Manchester City', 'Fiorentina'];
 
   const FALLBACK_KIT_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">' +
-    '<rect width="300" height="400" fill="#121212"/>' +
-    '<path d="M95 95 L125 80 C138 92 162 92 175 80 L205 95 L245 135 L220 165 L195 145 L195 310 L105 310 L105 145 L80 165 L55 135 Z" fill="none" stroke="#2E2E2E" stroke-width="3"/>' +
-    '<text x="150" y="215" fill="#737373" font-family="monospace" font-size="11" text-anchor="middle" letter-spacing="3">KITHUE // ARCHIVE</text>' +
+    '<rect width="300" height="400" fill="transparent"/>' +
+    '<path d="M95 95 L125 80 C138 92 162 92 175 80 L205 95 L245 135 L220 165 L195 145 L195 310 L105 310 L105 145 L80 165 L55 135 Z" fill="none" stroke="#3F3F46" stroke-width="3"/>' +
+    '<text x="150" y="215" fill="#71717A" font-family="monospace" font-size="11" text-anchor="middle" letter-spacing="3">KITHUE // ARCHIVE</text>' +
     '</svg>'
   );
 
   const COLOR_META = {
     red: {
-      tr: 'Kırmızı', en: 'Red', hex: '#DC2626', swatchClass: 'swatch-red',
+      tr: 'Kırmızı', en: 'Red', hex: '#DC2626', swatchClass: 'swatch-red', glowClass: 'stage-glow-red',
       pairings: {
         tr: [
           { slot: 'Alt / Pantolon', label: 'Yıkanmış Antrasit Kargo', hex: '#27272A', cls: 'hm-charcoal' },
@@ -34,7 +35,7 @@
       }
     },
     yellow: {
-      tr: 'Sarı', en: 'Yellow', hex: '#FBBF24', swatchClass: 'swatch-yellow',
+      tr: 'Sarı', en: 'Yellow', hex: '#FBBF24', swatchClass: 'swatch-yellow', glowClass: 'stage-glow-yellow',
       pairings: {
         tr: [
           { slot: 'Alt / Pantolon', label: 'Ham İndigo Denim', hex: '#1E293B', cls: 'hm-indigo' },
@@ -49,7 +50,7 @@
       }
     },
     blue: {
-      tr: 'Mavi', en: 'Blue', hex: '#2563EB', swatchClass: 'swatch-blue',
+      tr: 'Mavi', en: 'Blue', hex: '#2563EB', swatchClass: 'swatch-blue', glowClass: 'stage-glow-blue',
       pairings: {
         tr: [
           { slot: 'Alt / Pantolon', label: 'Taş Beji Chino', hex: '#D6D3D1', cls: 'hm-stone' },
@@ -64,7 +65,7 @@
       }
     },
     green: {
-      tr: 'Yeşil', en: 'Green', hex: '#059669', swatchClass: 'swatch-green',
+      tr: 'Yeşil', en: 'Green', hex: '#10B981', swatchClass: 'swatch-green', glowClass: 'stage-glow-green',
       pairings: {
         tr: [
           { slot: 'Alt / Pantolon', label: 'Krem / Ekru Pantolon', hex: '#E7E5E4', cls: 'hm-cream' },
@@ -79,7 +80,7 @@
       }
     },
     black: {
-      tr: 'Siyah', en: 'Black', hex: '#0A0A0A', swatchClass: 'swatch-black',
+      tr: 'Siyah', en: 'Black', hex: '#18181B', swatchClass: 'swatch-black', glowClass: 'stage-glow-black',
       pairings: {
         tr: [
           { slot: 'Alt / Pantolon', label: 'Açık Gri Paraşüt Pantolon', hex: '#A1A1AA', cls: 'hm-silver' },
@@ -94,7 +95,7 @@
       }
     },
     white: {
-      tr: 'Beyaz', en: 'White', hex: '#FAFAFA', swatchClass: 'swatch-white',
+      tr: 'Beyaz', en: 'White', hex: '#FAFAFA', swatchClass: 'swatch-white', glowClass: 'stage-glow-white',
       pairings: {
         tr: [
           { slot: 'Alt / Pantolon', label: 'Koyu İndigo Baggy Denim', hex: '#1E293B', cls: 'hm-indigo' },
@@ -109,7 +110,7 @@
       }
     },
     orange: {
-      tr: 'Turuncu', en: 'Orange', hex: '#F97316', swatchClass: 'swatch-orange',
+      tr: 'Turuncu', en: 'Orange', hex: '#F97316', swatchClass: 'swatch-orange', glowClass: 'stage-glow-orange',
       pairings: {
         tr: [
           { slot: 'Alt / Pantolon', label: 'Obsidyen Siyah Jean', hex: '#18181B', cls: 'hm-obsidian' },
@@ -124,7 +125,7 @@
       }
     },
     purple: {
-      tr: 'Mor', en: 'Purple', hex: '#9333EA', swatchClass: 'swatch-purple',
+      tr: 'Mor', en: 'Purple', hex: '#9333EA', swatchClass: 'swatch-purple', glowClass: 'stage-glow-purple',
       pairings: {
         tr: [
           { slot: 'Alt / Pantolon', label: 'Koyu Grafit Pantolon', hex: '#3F3F46', cls: 'hm-graphite' },
@@ -139,7 +140,7 @@
       }
     },
     gray: {
-      tr: 'Gri', en: 'Gray', hex: '#737373', swatchClass: 'swatch-gray',
+      tr: 'Gri', en: 'Gray', hex: '#71717A', swatchClass: 'swatch-gray', glowClass: 'stage-glow-gray',
       pairings: {
         tr: [
           { slot: 'Alt / Pantolon', label: 'Siyah Teknik Kargo', hex: '#18181B', cls: 'hm-obsidian' },
@@ -160,17 +161,17 @@
       navCatalogue: 'KATALOG',
       navManifesto: 'MANİFESTO',
       favHeader: 'FAV',
-      favOnly: 'Yalnızca Favoriler',
+      favOnly: 'FAVORİLER',
       heroBadge: 'KÜRATÖRLÜ FORMA ARŞİVİ',
       heroTitleLine1: 'SOKAK MODASI VE ',
       heroTitleAccent: 'FORMA KÜLTÜRÜ',
       heroDesc: 'Yapay algoritmalardan uzak, doğrudan tribün estetiğine ve renk uyumuna odaklanan bağımsız dijital lookbook. Stiline uygun ikonik futbol formalarını keşfet.',
       btnExplore: 'KATALOĞU KEŞFET ↓',
       btnRandom: 'RASTGELE FORMA ↻',
-      spec1: '[01] 08 RENK MATRİSİ',
-      spec2: '[02] 06 LİG + RETRO ARŞİV',
-      spec3: '[03] RESMİ MAĞAZA DİZİNİ',
-      filterTitle: 'FİLTRELER',
+      spectrumLabel: 'HIZLI RENK SPEKTRUMU',
+      spectrumAll: 'TÜM RENKLER',
+      mobileFilter: 'FİLTRE',
+      allLeagues: 'TÜMÜ',
       resetBtn: 'SIFIRLA',
       emptyResetBtn: 'FİLTRELERİ SIFIRLA',
       searchTitle: 'FORMA ARA',
@@ -198,7 +199,6 @@
       linkCat: 'FORMA KATALOĞU',
       linkTop: 'YUKARI DÖN ↑',
       footerLegal: '© 2026 KITHUE. Bağımsız dijital lookbook. Dış bağlantılar kulüplerin resmi mağazalarına yönlendirir.',
-      detailBtn: 'İNCELE →',
       storeBtn: 'MAĞAZA ↗',
       modalStoreBtn: 'RESMİ MAĞAZAYA GİT ↗',
       modalColorsTitle: 'BASKIN RENK MATRİSİ',
@@ -212,23 +212,25 @@
       favChip: 'Favoriler',
       modeChipAnd: 'Eşleşme: VE',
       favAriaAdd: 'favorilere ekle',
-      favAriaRemove: 'favorilerden çıkar'
+      favAriaRemove: 'favorilerden çıkar',
+      outfitPreviewTitle: 'Önerilen kombin paleti',
+      telemetryFmt: (kits, clubs) => `ARC-01 // ${kits} FORMA // ${clubs} KULÜP // 06 LİG`
     },
     en: {
       navCatalogue: 'CATALOGUE',
       navManifesto: 'MANIFESTO',
       favHeader: 'FAV',
-      favOnly: 'Favorites Only',
+      favOnly: 'FAVORITES',
       heroBadge: 'CURATED KIT ARCHIVE',
       heroTitleLine1: 'STREETWEAR & ',
       heroTitleAccent: 'KIT CULTURE',
       heroDesc: 'An independent digital lookbook stripped of artificial algorithms, focused strictly on terrace aesthetics and color balance. Discover iconic football shirts tailored to your style.',
       btnExplore: 'EXPLORE CATALOGUE ↓',
       btnRandom: 'RANDOM KIT ↻',
-      spec1: '[01] 08 COLOR MATRIX',
-      spec2: '[02] 06 LEAGUES + RETRO',
-      spec3: '[03] DIRECT STORE INDEX',
-      filterTitle: 'FILTERS',
+      spectrumLabel: 'QUICK HUE SPECTRUM',
+      spectrumAll: 'ALL HUES',
+      mobileFilter: 'FILTER',
+      allLeagues: 'ALL',
       resetBtn: 'RESET',
       emptyResetBtn: 'RESET FILTERS',
       searchTitle: 'SEARCH KIT',
@@ -256,7 +258,6 @@
       linkCat: 'KIT CATALOGUE',
       linkTop: 'BACK TO TOP ↑',
       footerLegal: '© 2026 KITHUE. Independent digital lookbook. Outbound links redirect to official club stores.',
-      detailBtn: 'INSPECT →',
       storeBtn: 'STORE ↗',
       modalStoreBtn: 'VISIT OFFICIAL STORE ↗',
       modalColorsTitle: 'DOMINANT COLOR MATRIX',
@@ -270,7 +271,9 @@
       favChip: 'Favorites',
       modeChipAnd: 'Match: AND',
       favAriaAdd: 'add to favorites',
-      favAriaRemove: 'remove from favorites'
+      favAriaRemove: 'remove from favorites',
+      outfitPreviewTitle: 'Suggested outfit palette',
+      telemetryFmt: (kits, clubs) => `ARC-01 // ${kits} KITS // ${clubs} CLUBS // 06 LEAGUES`
     }
   };
 
@@ -281,7 +284,6 @@
   let colorMode = 'or';
   let favoriteIds = loadFavorites();
 
-  // Properly escapes HTML entities (no-op bug fixed)
   function escapeHTML(str) {
     if (!str) return '';
     return String(str).replace(/[&<>'"]/g, (tag) => ({
@@ -293,7 +295,6 @@
     }[tag] || tag));
   }
 
-  // Turkish + Unicode diacritic folding for robust search
   function normalizeText(str) {
     if (!str) return '';
     return String(str)
@@ -336,7 +337,12 @@
     if (trimmed.startsWith('data:image/')) return trimmed;
     try {
       const parsed = new URL(trimmed);
-      return parsed.protocol === 'https:' ? parsed.toString() : FALLBACK_KIT_SVG;
+      if (parsed.protocol !== 'https:') return FALLBACK_KIT_SVG;
+      const isLocal = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
+      if (isLocal && parsed.hostname === 'kithue.vercel.app' && parsed.pathname.startsWith('/assets/kits/')) {
+        return `.${parsed.pathname}`;
+      }
+      return parsed.toString();
     } catch {
       return FALLBACK_KIT_SVG;
     }
@@ -344,9 +350,11 @@
 
   function isCutoutImage(rawUrl) {
     if (!rawUrl) return false;
+    const s = String(rawUrl);
+    if (s.startsWith('./assets/kits/') || s.startsWith('/assets/kits/')) return true;
     try {
-      const host = new URL(String(rawUrl)).hostname.toLowerCase();
-      return host === 'r2.thesportsdb.com';
+      const u = new URL(s);
+      return u.hostname.toLowerCase() === 'r2.thesportsdb.com' || u.pathname.startsWith('/assets/kits/');
     } catch {
       return false;
     }
@@ -390,7 +398,10 @@
       .filter(Boolean);
   }
 
-  // Translates both English Süper Lig titles and Turkish European titles cleanly
+  function getPrimaryColor(colors) {
+    return colors[0] && COLOR_META[colors[0]] ? colors[0] : 'black';
+  }
+
   function localizeKitName(rawName, lang) {
     const cleaned = String(rawName || '')
       .replace(/^\s*20\d{2}\s*\/\s*20\d{2}\s+/i, '')
@@ -417,18 +428,6 @@
 
     const hit = map.find((entry) => entry.match.test(key));
     if (hit) return hit[lang];
-
-    if (lang === 'en') {
-      return cleaned
-        .replace(/İç Saha Forması/gi, 'Home Kit')
-        .replace(/Deplasman Forması/gi, 'Away Kit')
-        .replace(/Üçüncü Alternatif Forma/gi, 'Third Kit')
-        .replace(/Dördüncü Forma/gi, 'Fourth Kit')
-        .replace(/Kaleci Forması/gi, 'Goalkeeper Kit')
-        .replace(/Stadyum/gi, 'Stadium')
-        .replace(/Maç Forması/gi, 'Match Kit')
-        .replace(/Erkek/gi, "Men's");
-    }
     return cleaned;
   }
 
@@ -597,6 +596,112 @@
     btn.classList.toggle('text-[#CCFF00]', isAnd);
   }
 
+  function updateAllLeaguesPill(selectedLeagues) {
+    const allBtn = document.getElementById('all-leagues-btn');
+    if (!allBtn) return;
+    const active = selectedLeagues.length === 0;
+    allBtn.classList.toggle('border-[#CCFF00]', active);
+    allBtn.classList.toggle('bg-[#CCFF00]/10', active);
+    allBtn.classList.toggle('text-[#CCFF00]', active);
+    allBtn.classList.toggle('border-[#24242E]', !active);
+    allBtn.classList.toggle('bg-[#0B0B0D]', !active);
+    allBtn.classList.toggle('text-neutral-300', !active);
+  }
+
+  function updateSpectrumUI(selectedColors) {
+    const dict = translations[currentLang];
+    const badge = document.getElementById('spectrum-active-badge');
+    if (badge) {
+      badge.textContent = selectedColors.length > 0
+        ? selectedColors.map((c) => formatColorLabel(c, currentLang)).join(' + ')
+        : dict.spectrumAll;
+    }
+    document.querySelectorAll('.spectrum-btn').forEach((btn) => {
+      const c = btn.getAttribute('data-spectrum-color');
+      const isSelected = selectedColors.includes(c);
+      btn.classList.toggle('ring-2', isSelected);
+      btn.classList.toggle('ring-[#CCFF00]', isSelected);
+      btn.setAttribute('aria-pressed', String(isSelected));
+    });
+  }
+
+  function updateTelemetry() {
+    const dict = translations[currentLang];
+    if (allKits.length === 0) return;
+    const clubCount = new Set(allKits.map((k) => normalizeText(k.team_name))).size;
+    setText('hero-telemetry', dict.telemetryFmt(allKits.length, clubCount));
+  }
+
+  function renderHeroSpotlight() {
+    const container = document.getElementById('hero-spotlight');
+    if (!container || allKits.length === 0) return;
+
+    const picked = [];
+    SPOTLIGHT_TEAMS.forEach((wanted) => {
+      const hit = allKits.find((k) => normalizeText(k.team_name) === normalizeText(wanted));
+      if (hit) picked.push(hit);
+    });
+    while (picked.length < 3 && allKits.length >= picked.length + 1) {
+      const fallback = allKits.find((k) => !picked.includes(k));
+      if (!fallback) break;
+      picked.push(fallback);
+    }
+
+    container.textContent = '';
+    picked.forEach((kit) => {
+      const teamName = String(kit.team_name || '').trim();
+      const leagueSlug = String(kit.league || 'other').toLowerCase().trim();
+      const seasonText = String(kit.season || '').replace('-', '/');
+      const kitNameLocalized = localizeKitName(kit.kit_name, currentLang);
+      const primaryColor = getPrimaryColor(parseColors(kit.color));
+      const glowCls = COLOR_META[primaryColor].glowClass;
+      const imageUrl = sanitizeImageUrl(kit.image_url);
+      const isEnglishTeam = !hasTurkishChars(teamName);
+
+      const cardBtn = document.createElement('button');
+      cardBtn.type = 'button';
+      cardBtn.className = 'group rounded-2xl border border-[#1E1E26] hover:border-[#CCFF00]/75 bg-[#111115] overflow-hidden flex flex-col justify-between text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#CCFF00]';
+      cardBtn.setAttribute('aria-label', `${teamName} — ${kitNameLocalized} ${seasonText}`);
+      cardBtn.addEventListener('click', () => openKitModal(kit));
+
+      const stage = document.createElement('div');
+      stage.className = `jersey-stage ${glowCls} aspect-[4/5] w-full flex items-center justify-center p-5 overflow-hidden`;
+
+      const img = document.createElement('img');
+      img.src = imageUrl;
+      img.alt = `${teamName} ${seasonText} ${kitNameLocalized}`.trim();
+      img.decoding = 'async';
+      img.referrerPolicy = 'no-referrer';
+      img.className = 'jersey-cutout-img h-full w-full object-contain object-center transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-[1.05]';
+      img.addEventListener('error', () => {
+        img.src = FALLBACK_KIT_SVG;
+      }, { once: true });
+
+      const shelf = document.createElement('span');
+      shelf.className = 'jersey-pedestal-shelf';
+      shelf.setAttribute('aria-hidden', 'true');
+
+      stage.append(img, shelf);
+
+      const meta = document.createElement('div');
+      meta.className = 'p-3.5 border-t border-[#1C1C24] space-y-1 bg-[#111115]';
+
+      const teamEl = document.createElement('div');
+      teamEl.className = 'text-xs font-bold text-white uppercase tracking-tight truncate group-hover:text-[#CCFF00] transition-colors';
+      if (isEnglishTeam) teamEl.setAttribute('lang', 'en');
+      teamEl.textContent = teamName;
+
+      const subEl = document.createElement('div');
+      subEl.className = 'font-mono-tech text-[10px] text-neutral-400 uppercase tracking-wider truncate';
+      if (leagueSlug !== 'superlig' && leagueSlug !== 'other') subEl.setAttribute('lang', 'en');
+      subEl.textContent = `${seasonText} // ${formatLeagueName(leagueSlug, currentLang)}`;
+
+      meta.append(teamEl, subEl);
+      cardBtn.append(stage, meta);
+      container.append(cardBtn);
+    });
+  }
+
   function applyLanguage() {
     const dict = translations[currentLang];
     document.documentElement.lang = currentLang;
@@ -622,11 +727,10 @@
     setText('hero-desc', dict.heroDesc);
     setText('hero-explore-btn', dict.btnExplore);
     setText('random-kit-btn', dict.btnRandom);
-    setText('hero-spec-1', dict.spec1);
-    setText('hero-spec-2', dict.spec2);
-    setText('hero-spec-3', dict.spec3);
+    setText('spectrum-label', dict.spectrumLabel);
+    setText('mobile-filter-label', dict.mobileFilter);
+    setText('all-leagues-btn', dict.allLeagues);
 
-    setText('filter-panel-title', dict.filterTitle);
     setText('reset-filters-btn', dict.resetBtn);
     setText('empty-reset-btn', dict.emptyResetBtn);
     setText('search-title-text', dict.searchTitle);
@@ -635,8 +739,16 @@
     setText('color-filter-text', dict.colorTitle);
     setText('league-filter-text', dict.leagueTitle);
 
-    ['red', 'yellow', 'blue', 'green', 'black', 'white', 'orange', 'purple'].forEach((colorKey) => {
-      setText(`lbl-${colorKey}`, COLOR_META[colorKey][currentLang]);
+    ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'white', 'black'].forEach((colorKey) => {
+      const label = COLOR_META[colorKey][currentLang];
+      setText(`lbl-${colorKey}`, label);
+      const dotLabel = document.querySelector(`label[for="color-${colorKey}"]`);
+      if (dotLabel) dotLabel.title = label;
+      const specBtn = document.querySelector(`.spectrum-btn[data-spectrum-color="${colorKey}"]`);
+      if (specBtn) {
+        specBtn.title = label;
+        specBtn.setAttribute('aria-label', label);
+      }
     });
 
     document.querySelectorAll('.lg-txt').forEach((span) => {
@@ -683,8 +795,10 @@
     setText('modal-hue-title', dict.modalHueTitle);
     setText('modal-hue-desc', dict.modalHueDesc);
 
+    updateTelemetry();
     updateColorModeButton();
     updateFavHeaderUI();
+    renderHeroSpotlight();
     renderGrid();
 
     if (activeModalKitId !== null) {
@@ -725,6 +839,9 @@
     const clearSearchBtn = document.getElementById('clear-search-btn');
     if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', !state.query);
 
+    updateAllLeaguesPill(state.leagues);
+    updateSpectrumUI(state.colors);
+
     if (!hasActive) {
       const hint = document.createElement('span');
       hint.className = 'font-mono-tech text-[11px] text-neutral-400 uppercase tracking-wider';
@@ -736,9 +853,9 @@
     function addChip(label, onRemove, langAttr) {
       const chip = document.createElement('button');
       chip.type = 'button';
-      chip.className = 'inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-wider border border-[#CCFF00]/50 bg-[#CCFF00]/10 text-[#CCFF00] px-2.5 py-1 hover:bg-[#CCFF00] hover:text-black transition-colors cursor-pointer';
+      chip.className = 'inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-wider rounded-full border border-[#CCFF00]/50 bg-[#CCFF00]/10 text-[#CCFF00] px-3 py-1 hover:bg-[#CCFF00] hover:text-black transition-colors cursor-pointer';
       if (langAttr) chip.setAttribute('lang', langAttr);
-      chip.textContent = label + ' ×';
+      chip.textContent = `${label} ×`;
       chip.addEventListener('click', onRemove);
       container.append(chip);
     }
@@ -793,18 +910,20 @@
     const seasonText = String(kit.season || '').replace('-', '/');
     const kitNameLocalized = localizeKitName(kit.kit_name, currentLang);
     const colors = parseColors(kit.color);
+    const primaryColor = getPrimaryColor(colors);
+    const glowCls = COLOR_META[primaryColor].glowClass;
     const storeUrl = sanitizeStoreUrl(kit.store_url);
     const imageUrl = sanitizeImageUrl(kit.image_url);
     const isFav = favoriteIds.has(String(kit.id));
     const isEnglishTeam = !hasTurkishChars(teamName);
 
     const article = document.createElement('article');
-    article.className = 'kit-item group flex flex-col bg-[#0E0E0E] border border-[#1F1F1F] hover:border-[#CCFF00] transition-colors duration-200';
+    article.className = 'kit-item group rounded-2xl flex flex-col bg-[#111115] border border-[#1E1E26] hover:border-[#CCFF00]/75 transition-all duration-200';
 
-    // Media wrapper (clickable button for keyboard-accessible modal inspection)
+    // Media pedestal stage
     const mediaBtn = document.createElement('button');
     mediaBtn.type = 'button';
-    mediaBtn.className = 'relative aspect-[3/4] w-full bg-[#121212] overflow-hidden border-b border-[#1F1F1F] cursor-pointer block text-left focus-visible:outline-2 focus-visible:outline-[#CCFF00] focus-visible:outline-inset';
+    mediaBtn.className = `jersey-stage ${glowCls} relative aspect-[4/5] w-full overflow-hidden border-b border-[#1C1C24] cursor-pointer flex items-center justify-center p-5 text-left focus-visible:outline-2 focus-visible:outline-[#CCFF00] focus-visible:outline-inset`;
     mediaBtn.setAttribute('aria-label', `${teamName} — ${kitNameLocalized} ${seasonText}`);
     mediaBtn.addEventListener('click', () => openKitModal(kit));
 
@@ -815,18 +934,22 @@
     img.decoding = 'async';
     img.referrerPolicy = 'no-referrer';
     img.className = isCutoutImage(imageUrl)
-      ? 'h-full w-full object-contain object-center p-5 transition-transform duration-500 group-hover:scale-[1.04]'
-      : 'h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]';
+      ? 'jersey-cutout-img h-full w-full object-contain object-center transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-[1.04]'
+      : 'h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]';
     img.addEventListener('error', () => {
       img.src = FALLBACK_KIT_SVG;
     }, { once: true });
 
-    mediaBtn.append(img);
+    const shelf = document.createElement('span');
+    shelf.className = 'jersey-pedestal-shelf';
+    shelf.setAttribute('aria-hidden', 'true');
 
-    // Floating favorite button on card
+    mediaBtn.append(img, shelf);
+
+    // Floating favorite button
     const favBtn = document.createElement('button');
     favBtn.type = 'button';
-    favBtn.className = 'absolute top-2.5 right-2.5 z-10 w-8 h-8 flex items-center justify-center bg-[#0A0A0A]/85 border border-[#2A2A2A] hover:border-[#CCFF00] text-sm cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#CCFF00]';
+    favBtn.className = 'absolute top-3 right-3 z-10 w-8 h-8 rounded-full flex items-center justify-center bg-[#0B0B0D]/80 backdrop-blur-sm border border-[#282834] hover:border-[#CCFF00] text-sm cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#CCFF00]';
     favBtn.classList.toggle('text-[#CCFF00]', isFav);
     favBtn.classList.toggle('text-neutral-300', !isFav);
     favBtn.setAttribute('aria-pressed', String(isFav));
@@ -843,78 +966,81 @@
 
     // Card content
     const body = document.createElement('div');
-    body.className = 'p-4 flex flex-col justify-between flex-1 gap-4';
+    body.className = 'p-4 flex flex-col justify-between flex-1 gap-3.5';
 
     const topInfo = document.createElement('div');
-    topInfo.className = 'space-y-1.5';
+    topInfo.className = 'space-y-1';
 
-    const badgeRow = document.createElement('div');
-    badgeRow.className = 'flex items-center justify-between gap-2';
+    const metaLine = document.createElement('div');
+    metaLine.className = 'flex items-center justify-between gap-2 font-mono-tech text-[10px] uppercase tracking-wider';
 
     const leagueBadge = document.createElement('span');
-    leagueBadge.className = 'font-mono-tech text-[10px] text-[#CCFF00] border border-[#CCFF00]/30 bg-[#CCFF00]/5 px-2 py-0.5 uppercase tracking-wider';
+    leagueBadge.className = 'text-[#CCFF00] truncate';
     if (leagueSlug !== 'superlig' && leagueSlug !== 'other') {
       leagueBadge.setAttribute('lang', 'en');
     }
     leagueBadge.textContent = formatLeagueName(leagueSlug, currentLang);
 
     const seasonSpan = document.createElement('span');
-    seasonSpan.className = 'font-mono-tech text-[10px] text-neutral-400 tracking-wider tabular-nums';
+    seasonSpan.className = 'text-neutral-400 tabular-nums shrink-0';
     seasonSpan.textContent = seasonText;
 
-    badgeRow.append(leagueBadge, seasonSpan);
+    metaLine.append(leagueBadge, seasonSpan);
 
     const titleBtn = document.createElement('button');
     titleBtn.type = 'button';
-    titleBtn.className = 'text-left w-full pt-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#CCFF00]';
+    titleBtn.className = 'text-left w-full pt-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#CCFF00]';
     titleBtn.addEventListener('click', () => openKitModal(kit));
 
     const teamHeading = document.createElement('h3');
-    teamHeading.className = 'text-base font-bold text-white uppercase tracking-tight group-hover:text-[#CCFF00] transition-colors';
+    teamHeading.className = 'text-sm sm:text-base font-bold text-white uppercase tracking-tight truncate group-hover:text-[#CCFF00] transition-colors';
     if (isEnglishTeam) teamHeading.setAttribute('lang', 'en');
     teamHeading.textContent = teamName;
 
     const kitDesc = document.createElement('p');
-    kitDesc.className = 'text-xs text-neutral-400 uppercase tracking-wide mt-0.5';
+    kitDesc.className = 'text-[11px] text-neutral-400 uppercase tracking-wide mt-0.5 truncate';
     if (currentLang === 'en') kitDesc.setAttribute('lang', 'en');
     kitDesc.textContent = kitNameLocalized;
 
     titleBtn.append(teamHeading, kitDesc);
-    topInfo.append(badgeRow, titleBtn);
+    topInfo.append(metaLine, titleBtn);
 
-    // Bottom bar: Color dots + Inspect & Store links
+    // Bottom bar: 3-dot Hue Matcher Outfit Preview + Direct Store Link
     const bottomRow = document.createElement('div');
-    bottomRow.className = 'flex items-center justify-between gap-2 pt-3 border-t border-[#1F1F1F] font-mono-tech text-[10px] tracking-wider';
+    bottomRow.className = 'flex items-center justify-between gap-2 pt-3 border-t border-[#1C1C24] font-mono-tech text-[10px] tracking-wider';
 
-    const colorWrap = document.createElement('div');
-    colorWrap.className = 'flex items-center gap-1.5 min-w-0';
-    colors.forEach((c) => {
-      const meta = COLOR_META[c];
-      const dot = document.createElement('span');
-      dot.className = `w-2.5 h-2.5 rounded-full inline-block shrink-0 ${meta ? meta.swatchClass : 'swatch-gray'}`;
-      dot.title = formatColorLabel(c, currentLang);
-      dot.setAttribute('aria-hidden', 'true');
-      colorWrap.append(dot);
+    const paletteWrap = document.createElement('div');
+    paletteWrap.className = 'flex items-center gap-1.5 min-w-0';
+    paletteWrap.title = dict.outfitPreviewTitle;
+
+    const pairings = COLOR_META[primaryColor].pairings[currentLang];
+    pairings.forEach((p) => {
+      const pill = document.createElement('span');
+      pill.className = `w-3.5 h-2 rounded-full inline-block shrink-0 ${p.cls}`;
+      pill.title = `${p.slot}: ${p.label}`;
+      pill.setAttribute('aria-hidden', 'true');
+      paletteWrap.append(pill);
     });
-    const colorText = document.createElement('span');
-    colorText.className = 'text-neutral-400 uppercase truncate';
-    colorText.textContent = colors.map((c) => formatColorLabel(c, currentLang)).join(' / ');
-    colorWrap.append(colorText);
+
+    const colorHint = document.createElement('span');
+    colorHint.className = 'text-neutral-400 uppercase truncate ml-1';
+    colorHint.textContent = colors.map((c) => formatColorLabel(c, currentLang)).join(' / ');
+    paletteWrap.append(colorHint);
 
     const actionsWrap = document.createElement('div');
-    actionsWrap.className = 'flex items-center gap-3 shrink-0';
+    actionsWrap.className = 'flex items-center shrink-0';
 
     if (storeUrl) {
       const storeLink = document.createElement('a');
       storeLink.href = storeUrl;
       storeLink.target = '_blank';
       storeLink.rel = 'noopener noreferrer';
-      storeLink.className = 'text-white hover:text-[#CCFF00] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-[#CCFF00]';
+      storeLink.className = 'text-neutral-200 hover:text-[#CCFF00] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-[#CCFF00]';
       storeLink.textContent = dict.storeBtn;
       actionsWrap.append(storeLink);
     }
 
-    bottomRow.append(colorWrap, actionsWrap);
+    bottomRow.append(paletteWrap, actionsWrap);
     body.append(topInfo, bottomRow);
     article.append(mediaShell, body);
     return article;
@@ -988,7 +1114,9 @@
     if (allKits.length === 0) return;
 
     visibleKits = filterAndSortKits(state);
-    setText('stats-total', String(visibleKits.length));
+    const totalStr = String(visibleKits.length);
+    setText('stats-total', totalStr);
+    setText('stats-total-mobile', totalStr);
 
     grid.textContent = '';
     const fragment = document.createDocumentFragment();
@@ -1009,28 +1137,26 @@
     const seasonText = String(kit.season || '').replace('-', '/');
     const kitNameLocalized = localizeKitName(kit.kit_name, currentLang);
     const colors = parseColors(kit.color);
-    const primaryColor = colors[0] && COLOR_META[colors[0]] ? colors[0] : 'black';
+    const primaryColor = getPrimaryColor(colors);
     const storeUrl = sanitizeStoreUrl(kit.store_url);
+    const resolvedUrl = sanitizeImageUrl(kit.image_url);
+
+    const stage = document.getElementById('modal-stage');
+    if (stage) {
+      stage.className = `jersey-stage ${COLOR_META[primaryColor].glowClass} border-b md:border-b-0 md:border-r border-[#1E1E26] aspect-[4/5] md:aspect-auto flex items-center justify-center overflow-hidden p-6 sm:p-8`;
+    }
 
     const img = document.getElementById('modal-img');
     if (img) {
-      const resolvedUrl = sanitizeImageUrl(kit.image_url);
       img.src = resolvedUrl;
       img.alt = `${teamName} ${seasonText} ${kitNameLocalized}`.trim();
       img.referrerPolicy = 'no-referrer';
-      img.className = isCutoutImage(resolvedUrl)
-        ? 'w-full h-full object-contain object-center p-6 sm:p-8 max-h-[60vh] md:max-h-[72vh]'
-        : 'w-full h-full object-cover object-center max-h-[60vh] md:max-h-[72vh]';
     }
 
     const leagueEl = document.getElementById('modal-league');
     if (leagueEl) {
       leagueEl.textContent = formatLeagueName(leagueSlug, currentLang);
-      if (leagueSlug !== 'superlig' && leagueSlug !== 'other') {
-        leagueEl.setAttribute('lang', 'en');
-      } else {
-        leagueEl.setAttribute('lang', currentLang);
-      }
+      leagueEl.setAttribute('lang', (leagueSlug !== 'superlig' && leagueSlug !== 'other') ? 'en' : currentLang);
     }
 
     setText('modal-season', seasonText);
@@ -1047,14 +1173,13 @@
       kitNameEl.setAttribute('lang', currentLang);
     }
 
-    // Dominant colors
     const colorsContainer = document.getElementById('modal-colors');
     if (colorsContainer) {
       colorsContainer.textContent = '';
       colors.forEach((c) => {
-        const meta = COLOR_META[c] || { tr: c, en: c, hex: '#737373', swatchClass: 'swatch-gray' };
+        const meta = COLOR_META[c] || { tr: c, en: c, hex: '#71717A', swatchClass: 'swatch-gray' };
         const chip = document.createElement('div');
-        chip.className = 'inline-flex items-center gap-2 border border-[#262626] bg-[#0A0A0A] px-3 py-1.5 font-mono-tech text-[11px] uppercase tracking-wider';
+        chip.className = 'inline-flex items-center gap-2 rounded-lg border border-[#24242E] bg-[#0B0B0D] px-3 py-1.5 font-mono-tech text-[11px] uppercase tracking-wider';
 
         const dot = document.createElement('span');
         dot.className = `w-3 h-3 rounded-full inline-block shrink-0 ${meta.swatchClass}`;
@@ -1073,14 +1198,13 @@
       });
     }
 
-    // Hue Matcher pairings
     const pairingsContainer = document.getElementById('modal-pairings');
     if (pairingsContainer) {
       pairingsContainer.textContent = '';
       const pairings = COLOR_META[primaryColor].pairings[currentLang];
       pairings.forEach((item) => {
         const row = document.createElement('div');
-        row.className = 'flex items-center justify-between gap-3 border border-[#1F1F1F] bg-[#0A0A0A] px-3 py-2';
+        row.className = 'flex items-center justify-between gap-3 rounded-xl border border-[#1E1E26] bg-[#0B0B0D] px-3.5 py-2.5';
 
         const left = document.createElement('div');
         left.className = 'flex items-center gap-2.5 min-w-0';
@@ -1181,6 +1305,27 @@
       cb.addEventListener('change', renderGrid);
     });
 
+    document.querySelectorAll('.spectrum-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const c = btn.getAttribute('data-spectrum-color');
+        const cb = document.getElementById(`color-${c}`);
+        if (cb) {
+          cb.checked = !cb.checked;
+          renderGrid();
+          const cat = document.getElementById('catalogue');
+          if (cat) cat.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    const allLeaguesBtn = document.getElementById('all-leagues-btn');
+    if (allLeaguesBtn) {
+      allLeaguesBtn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-league').forEach((cb) => { cb.checked = false; });
+        renderGrid();
+      });
+    }
+
     const colorModeBtn = document.getElementById('color-mode-toggle');
     if (colorModeBtn) {
       colorModeBtn.addEventListener('click', () => {
@@ -1222,11 +1367,14 @@
     });
 
     const mobileToggle = document.getElementById('mobile-filter-toggle');
-    const filterBody = document.getElementById('filter-body');
-    if (mobileToggle && filterBody) {
+    const dockExpandable = document.getElementById('dock-expandable');
+    const leagueDockRow = document.getElementById('league-dock-row');
+    if (mobileToggle && dockExpandable && leagueDockRow) {
       mobileToggle.addEventListener('click', () => {
-        const isHidden = filterBody.classList.toggle('hidden');
-        mobileToggle.textContent = isHidden ? '[ + ]' : '[ − ]';
+        const isHidden = dockExpandable.classList.toggle('hidden');
+        dockExpandable.classList.toggle('flex', !isHidden);
+        leagueDockRow.classList.toggle('hidden', isHidden);
+        leagueDockRow.classList.toggle('flex', !isHidden);
         mobileToggle.setAttribute('aria-expanded', String(!isHidden));
       });
     }
@@ -1321,6 +1469,8 @@
         team_name: String(kit.team_name || '').trim()
       }));
 
+      updateTelemetry();
+      renderHeroSpotlight();
       renderGrid();
     } catch (error) {
       console.error('Supabase Sync Error:', error);
@@ -1328,7 +1478,7 @@
       if (grid) {
         grid.textContent = '';
         const box = document.createElement('div');
-        box.className = 'col-span-full border border-red-900/60 bg-red-950/20 p-5 font-mono-tech text-xs text-red-400 space-y-1';
+        box.className = 'col-span-full rounded-xl border border-red-900/60 bg-red-950/20 p-5 font-mono-tech text-xs text-red-400 space-y-1';
 
         const p1 = document.createElement('p');
         p1.className = 'font-bold';
@@ -1336,7 +1486,6 @@
 
         const p2 = document.createElement('p');
         p2.className = 'text-[11px] text-red-300/80';
-        // Using textContent + escaped string guarantees safe error display
         p2.textContent = error && error.message ? String(error.message) : escapeHTML(String(error));
 
         box.append(p1, p2);

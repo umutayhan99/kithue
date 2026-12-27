@@ -10,23 +10,87 @@ html, body {
 
 body {
   font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-  background-color: #0A0A0A;
-  color: #D4D4D4;
+  background-color: #0B0B0D;
+  color: #D4D4D8;
 }
 
 .font-mono-tech {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Accessible color filter selection & keyboard focus */
-.color-checkbox:checked + .color-label {
-  border-color: #CCFF00;
-  background-color: #161616;
-  color: #CCFF00;
-  font-weight: 700;
+/* Subtle architectural bento grid pattern for hero left card */
+.bento-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
-.color-checkbox:focus-visible + .color-label {
+/* Ambient radial club-hue glow stages (zero inline style needed -> strict CSP) */
+.stage-glow-red { background: radial-gradient(circle at 50% 44%, rgba(220, 38, 38, 0.28) 0%, rgba(17, 17, 21, 0) 68%), #0E0E13; }
+.stage-glow-yellow { background: radial-gradient(circle at 50% 44%, rgba(251, 191, 36, 0.24) 0%, rgba(17, 17, 21, 0) 68%), #0E0E13; }
+.stage-glow-blue { background: radial-gradient(circle at 50% 44%, rgba(37, 99, 235, 0.28) 0%, rgba(17, 17, 21, 0) 68%), #0E0E13; }
+.stage-glow-green { background: radial-gradient(circle at 50% 44%, rgba(16, 185, 129, 0.26) 0%, rgba(17, 17, 21, 0) 68%), #0E0E13; }
+.stage-glow-black { background: radial-gradient(circle at 50% 44%, rgba(161, 161, 170, 0.17) 0%, rgba(17, 17, 21, 0) 68%), #0E0E13; }
+.stage-glow-white { background: radial-gradient(circle at 50% 44%, rgba(244, 244, 245, 0.16) 0%, rgba(17, 17, 21, 0) 68%), #0E0E13; }
+.stage-glow-orange { background: radial-gradient(circle at 50% 44%, rgba(249, 115, 22, 0.28) 0%, rgba(17, 17, 21, 0) 68%), #0E0E13; }
+.stage-glow-purple { background: radial-gradient(circle at 50% 44%, rgba(147, 51, 234, 0.30) 0%, rgba(17, 17, 21, 0) 68%), #0E0E13; }
+.stage-glow-gray { background: radial-gradient(circle at 50% 44%, rgba(113, 113, 122, 0.22) 0%, rgba(17, 17, 21, 0) 68%), #0E0E13; }
+
+/* Matte studio pedestal platform + soft drop shadow beneath floating jersey */
+.jersey-stage {
+  position: relative;
+}
+
+.jersey-stage::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 14px;
+  height: 16px;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0) 74%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.jersey-pedestal-shelf {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 10px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.10) 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.jersey-cutout-img {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.55));
+}
+
+/* Accessible circular color dot controls */
+.color-checkbox:checked + .color-dot-label {
+  box-shadow: 0 0 0 2px #0B0B0D, 0 0 0 4px #CCFF00;
+  transform: scale(1.14);
+}
+
+.color-checkbox:focus-visible + .color-dot-label {
+  outline: 2px solid #CCFF00;
+  outline-offset: 4px;
+}
+
+/* League pill controls */
+.league-checkbox:checked + .league-pill {
+  border-color: #CCFF00;
+  color: #CCFF00;
+  background-color: rgba(204, 255, 0, 0.08);
+}
+
+.league-checkbox:focus-visible + .league-pill {
   outline: 2px solid #CCFF00;
   outline-offset: 2px;
 }
@@ -43,39 +107,43 @@ body {
   display: block;
 }
 
+/* Hide scrollbars cleanly on horizontal pill strips */
+.no-scrollbar::-webkit-scrollbar { height: 0; width: 0; }
+.no-scrollbar { scrollbar-width: none; }
+
 /* Native dialog modal backdrop */
 dialog#kit-modal {
   padding: 0;
   border: none;
   background: transparent;
-  color: #D4D4D4;
-  max-width: min(92vw, 900px);
+  color: #D4D4D8;
+  max-width: min(94vw, 940px);
   width: 100%;
   margin: auto;
 }
 
 dialog#kit-modal::backdrop {
-  background: rgba(0, 0, 0, 0.84);
-  backdrop-filter: blur(4px);
+  background: rgba(5, 5, 8, 0.86);
+  backdrop-filter: blur(6px);
 }
 
 /* Kit & Hue Matcher swatch classes (keeps CSP style-src 'self' strict) */
 .swatch-red { background-color: #DC2626; }
 .swatch-yellow { background-color: #FBBF24; }
 .swatch-blue { background-color: #2563EB; }
-.swatch-green { background-color: #059669; }
-.swatch-black { background-color: #0A0A0A; border: 1px solid #525252; }
-.swatch-white { background-color: #FAFAFA; border: 1px solid #525252; }
+.swatch-green { background-color: #10B981; }
+.swatch-black { background-color: #18181B; border: 1px solid #52525B; }
+.swatch-white { background-color: #FAFAFA; border: 1px solid #52525B; }
 .swatch-orange { background-color: #F97316; }
 .swatch-purple { background-color: #9333EA; }
-.swatch-gray { background-color: #737373; }
+.swatch-gray { background-color: #71717A; }
 
-.hm-charcoal { background-color: #27272A; border: 1px solid #525252; }
-.hm-ecru { background-color: #F5F5F0; border: 1px solid #525252; }
-.hm-obsidian { background-color: #18181B; border: 1px solid #525252; }
+.hm-charcoal { background-color: #27272A; border: 1px solid #52525B; }
+.hm-ecru { background-color: #F5F5F0; border: 1px solid #52525B; }
+.hm-obsidian { background-color: #18181B; border: 1px solid #52525B; }
 .hm-indigo { background-color: #1E293B; border: 1px solid #475569; }
 .hm-stone { background-color: #D6D3D1; border: 1px solid #78716C; }
-.hm-white { background-color: #FAFAFA; border: 1px solid #525252; }
+.hm-white { background-color: #FAFAFA; border: 1px solid #52525B; }
 .hm-olive { background-color: #4D5D3B; border: 1px solid #788864; }
 .hm-navy { background-color: #172554; border: 1px solid #3B82F6; }
 .hm-khaki { background-color: #A8A29E; border: 1px solid #78716C; }
@@ -87,6 +155,6 @@ dialog#kit-modal::backdrop {
 
 /* Industrial slim scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: #0A0A0A; }
-::-webkit-scrollbar-thumb { background: #262626; }
+::-webkit-scrollbar-track { background: #0B0B0D; }
+::-webkit-scrollbar-thumb { background: #27272E; border-radius: 9999px; }
 ::-webkit-scrollbar-thumb:hover { background: #CCFF00; }
