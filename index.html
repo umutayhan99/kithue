@@ -32,8 +32,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 
-  <!-- Compiled Tailwind CSS v4 -->
-  <link rel="stylesheet" href="./styles.css">
+  <!-- Compiled Tailwind CSS v4 (cache-busted) -->
+  <link rel="stylesheet" href="./styles.css?v=20261227b">
 
   <script type="application/ld+json">
   {
@@ -49,105 +49,97 @@
 <body class="w-full overflow-x-hidden antialiased bg-[#0B0B0D] text-[#D4D4D8] selection:bg-[#CCFF00] selection:text-black">
 
   <!-- MINIMAL STICKY HEADER -->
-  <header class="sticky top-0 z-50 w-full bg-[#0B0B0D]/90 backdrop-blur-xl border-b border-[#1A1A22]">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-15 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-        <a href="#hero" class="text-white font-bold tracking-[0.2em] text-base sm:text-lg uppercase focus-visible:outline-2 focus-visible:outline-[#CCFF00] focus-visible:outline-offset-2">
+  <header class="sticky top-0 z-50 w-full bg-[#0B0B0D]/92 backdrop-blur-xl border-b border-[#191920]">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-10 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <a href="#hero" class="text-white font-bold tracking-[0.16em] sm:tracking-[0.18em] text-base sm:text-lg uppercase shrink-0 focus-visible:outline-2 focus-visible:outline-[#CCFF00] focus-visible:outline-offset-2">
           KITHUE
         </a>
-        <span lang="en" class="font-mono-tech text-[10px] text-[#CCFF00] border border-[#CCFF00]/35 bg-[#CCFF00]/8 rounded px-2 py-0.5 tracking-widest uppercase shrink-0">
-          ARC // 01
+        <span lang="en" class="hidden sm:inline-flex font-mono-tech text-[10px] text-[#CCFF00] border border-[#CCFF00]/40 bg-[#CCFF00]/6 rounded px-2 py-0.5 tracking-widest uppercase shrink-0">
+          [ ARC // 01 ]
         </span>
       </div>
 
-      <nav aria-label="Ana menü" class="hidden md:flex items-center gap-7 font-mono-tech text-[11px] uppercase tracking-[0.16em]">
-        <a href="#catalogue" id="nav-catalogue" class="text-neutral-300 hover:text-[#CCFF00] transition-colors">KATALOG</a>
-        <a href="#manifesto" id="nav-manifesto" class="text-neutral-300 hover:text-[#CCFF00] transition-colors">MANİFESTO</a>
+      <nav aria-label="Ana menü" class="hidden md:flex items-center gap-8 font-mono-tech text-[11px] uppercase tracking-[0.18em]">
+        <a href="#catalogue" id="nav-catalogue" class="text-neutral-300 hover:text-white transition-colors">KATALOG</a>
+        <a href="#manifesto" id="nav-manifesto" class="text-neutral-300 hover:text-white transition-colors">MANİFESTO</a>
       </nav>
 
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <button type="button" id="fav-header-btn" aria-pressed="false" class="font-mono-tech text-[11px] text-neutral-200 border border-[#262630] bg-[#131319] hover:border-[#CCFF00] rounded-lg px-2.5 sm:px-3 py-1.5 uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-[#CCFF00]">
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <button type="button" id="fav-header-btn" aria-pressed="false" class="font-mono-tech text-[10px] sm:text-[11px] text-neutral-200 border border-[#282832] bg-[#121216] hover:border-[#CCFF00] rounded-lg px-2 sm:px-3 py-1.5 uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-1 sm:gap-1.5 focus-visible:outline-2 focus-visible:outline-[#CCFF00]">
           <span aria-hidden="true" id="fav-header-star">☆</span>
-          <span id="fav-header-label" class="hidden sm:inline">FAV</span>
-          <span id="fav-header-count" class="text-[#CCFF00] tabular-nums">0</span>
+          <span id="fav-header-label" class="sr-only sm:not-sr-only">FAV</span>
+          <span id="fav-header-count" class="text-[#CCFF00] tabular-nums">00</span>
         </button>
-        <select id="lang-select" aria-label="Dil seçimi / Language" class="font-mono-tech bg-[#131319] border border-[#262630] text-neutral-200 rounded-lg text-[11px] px-2.5 sm:px-3 py-1.5 uppercase tracking-wider focus:outline-none focus:border-[#CCFF00] cursor-pointer transition-colors">
-          <option value="tr" selected>TR // TÜRKÇE</option>
-          <option value="en">EN // ENGLISH</option>
+        <select id="lang-select" aria-label="Dil seçimi / Language" class="font-mono-tech bg-transparent border border-[#282832] hover:border-[#CCFF00] text-neutral-200 rounded-lg text-[10px] sm:text-[11px] px-2 sm:px-2.5 py-1.5 uppercase tracking-wider focus:outline-none focus:border-[#CCFF00] cursor-pointer transition-colors">
+          <option value="tr" selected class="bg-[#121216] text-white">TR</option>
+          <option value="en" class="bg-[#121216] text-white">EN</option>
         </select>
       </div>
     </div>
   </header>
 
   <!-- BENTO STADIUM HUD HERO -->
-  <section id="hero" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 sm:pt-8 pb-6">
+  <section id="hero" class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-10 pt-4 sm:pt-7 pb-5">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
 
-      <!-- Left Bento Card: Title + Spectrum Filter + CTA -->
-      <div class="lg:col-span-5 rounded-2xl border border-[#1E1E26] bg-[#111115] bento-grid-bg p-6 sm:p-8 flex flex-col justify-between gap-6 min-w-0">
-        <div class="space-y-4">
-          <div class="inline-flex items-center gap-2 rounded-full border border-[#262632] bg-[#0B0B0D]/80 px-3 py-1">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#CCFF00] inline-block shrink-0" aria-hidden="true"></span>
-            <span id="hero-badge" class="font-mono-tech text-[10px] text-neutral-300 uppercase tracking-[0.2em]">
-              KÜRATÖRLÜ FORMA ARŞİVİ
-            </span>
-          </div>
-
-          <h1 id="hero-title" class="text-3xl sm:text-4xl xl:text-5xl font-bold text-white uppercase tracking-tight leading-[1.03] break-words">
-            SOKAK MODASI VE <br><span class="text-[#CCFF00]">FORMA KÜLTÜRÜ</span>
+      <!-- Left Bento Card: Clean Bold Headline + Telemetry + Continuous Spectrum Bar -->
+      <div class="lg:col-span-6 rounded-2xl border border-[#22222A] bg-[#121216] bento-grid-bg p-5 sm:p-10 flex flex-col justify-between gap-6 sm:gap-8 min-w-0">
+        <div class="space-y-3 sm:space-y-4 min-w-0">
+          <h1 id="hero-title" class="text-[28px] sm:text-5xl xl:text-[54px] font-bold text-white uppercase tracking-[-0.02em] leading-[1.04] break-words">
+            SOKAK MODASI VE <br>FORMA KÜLTÜRÜ
           </h1>
 
-          <p id="hero-desc" class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-            Yapay algoritmalardan uzak, doğrudan tribün estetiğine ve renk uyumuna odaklanan bağımsız dijital lookbook. Stiline uygun ikonik futbol formalarını keşfet.
+          <p id="hero-telemetry" class="font-mono-tech text-[10px] sm:text-[11px] text-neutral-400 uppercase tracking-[0.12em] sm:tracking-[0.16em] break-words">
+            ARCHIVE // ARC-01 // 96 FORMA // 90 KULÜP
           </p>
         </div>
 
-        <div class="space-y-4">
-          <!-- Live Telemetry Line -->
-          <div id="hero-telemetry" class="font-mono-tech text-[10px] sm:text-[11px] text-neutral-400 uppercase tracking-[0.16em]">
-            ARC-01 // 08 RENK MATRİSİ // 06 LİG ARŞİVİ
+        <div class="space-y-4 sm:space-y-5 min-w-0">
+          <!-- Continuous Single-Row 8-Color Spectrum Bar -->
+          <div class="space-y-2 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="spectrum-label" class="font-mono-tech text-[10px] text-neutral-400 uppercase tracking-[0.12em] sm:tracking-[0.16em]">
+                HIZLI RENK SPEKTRUMU
+              </span>
+              <span id="spectrum-active-badge" class="spectrum-badge font-mono-tech">
+                [ TÜM RENKLER ]
+              </span>
+            </div>
+            <div id="hero-spectrum" role="group" aria-label="Hızlı renk filtresi" class="spectrum-bar">
+              <button type="button" data-spectrum-color="red" aria-label="Kırmızı" title="Kırmızı" class="spectrum-btn swatch-red"></button>
+              <button type="button" data-spectrum-color="blue" aria-label="Mavi" title="Mavi" class="spectrum-btn swatch-blue"></button>
+              <button type="button" data-spectrum-color="green" aria-label="Yeşil" title="Yeşil" class="spectrum-btn swatch-green"></button>
+              <button type="button" data-spectrum-color="purple" aria-label="Mor" title="Mor" class="spectrum-btn swatch-purple"></button>
+              <button type="button" data-spectrum-color="orange" aria-label="Turuncu" title="Turuncu" class="spectrum-btn swatch-orange"></button>
+              <button type="button" data-spectrum-color="yellow" aria-label="Sarı" title="Sarı" class="spectrum-btn swatch-yellow"></button>
+              <button type="button" data-spectrum-color="white" aria-label="Beyaz" title="Beyaz" class="spectrum-btn swatch-white"></button>
+              <button type="button" data-spectrum-color="black" aria-label="Siyah" title="Siyah" class="spectrum-btn swatch-black"></button>
+            </div>
           </div>
 
-          <!-- Interactive 8-Color Spectrum Quick-Filter Bar -->
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between font-mono-tech text-[10px] text-neutral-400 uppercase tracking-widest">
-              <span id="spectrum-label">HIZLI RENK SPEKTRUMU</span>
-              <span id="spectrum-active-badge" class="text-[#CCFF00]">TÜM RENKLER</span>
-            </div>
-            <div id="hero-spectrum" role="group" aria-label="Hızlı renk filtresi" class="grid grid-cols-8 gap-1 p-1 rounded-full bg-[#0B0B0D] border border-[#24242E]">
-              <button type="button" data-spectrum-color="red" aria-label="Kırmızı" title="Kırmızı" class="spectrum-btn h-3 rounded-full swatch-red hover:scale-y-125 transition-transform cursor-pointer focus-visible:outline-2 focus-visible:outline-[#CCFF00]"></button>
-              <button type="button" data-spectrum-color="orange" aria-label="Turuncu" title="Turuncu" class="spectrum-btn h-3 rounded-full swatch-orange hover:scale-y-125 transition-transform cursor-pointer focus-visible:outline-2 focus-visible:outline-[#CCFF00]"></button>
-              <button type="button" data-spectrum-color="yellow" aria-label="Sarı" title="Sarı" class="spectrum-btn h-3 rounded-full swatch-yellow hover:scale-y-125 transition-transform cursor-pointer focus-visible:outline-2 focus-visible:outline-[#CCFF00]"></button>
-              <button type="button" data-spectrum-color="green" aria-label="Yeşil" title="Yeşil" class="spectrum-btn h-3 rounded-full swatch-green hover:scale-y-125 transition-transform cursor-pointer focus-visible:outline-2 focus-visible:outline-[#CCFF00]"></button>
-              <button type="button" data-spectrum-color="blue" aria-label="Mavi" title="Mavi" class="spectrum-btn h-3 rounded-full swatch-blue hover:scale-y-125 transition-transform cursor-pointer focus-visible:outline-2 focus-visible:outline-[#CCFF00]"></button>
-              <button type="button" data-spectrum-color="purple" aria-label="Mor" title="Mor" class="spectrum-btn h-3 rounded-full swatch-purple hover:scale-y-125 transition-transform cursor-pointer focus-visible:outline-2 focus-visible:outline-[#CCFF00]"></button>
-              <button type="button" data-spectrum-color="white" aria-label="Beyaz" title="Beyaz" class="spectrum-btn h-3 rounded-full swatch-white hover:scale-y-125 transition-transform cursor-pointer focus-visible:outline-2 focus-visible:outline-[#CCFF00]"></button>
-              <button type="button" data-spectrum-color="black" aria-label="Siyah" title="Siyah" class="spectrum-btn h-3 rounded-full swatch-black hover:scale-y-125 transition-transform cursor-pointer focus-visible:outline-2 focus-visible:outline-[#CCFF00]"></button>
-            </div>
-          </div>
-
-          <!-- Action Buttons -->
-          <div class="flex flex-wrap items-center gap-2.5 pt-1">
-            <a href="#catalogue" id="hero-explore-btn" class="flex-1 sm:flex-none text-center font-mono-tech bg-[#CCFF00] text-black hover:bg-white rounded-xl text-xs font-bold uppercase tracking-widest px-5 py-3 transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2">
+          <!-- Compact CTA Row -->
+          <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5">
+            <a href="#catalogue" id="hero-explore-btn" class="text-center font-mono-tech bg-[#CCFF00] text-black hover:bg-white rounded-xl text-[11px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] px-5 py-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2">
               KATALOĞU KEŞFET ↓
             </a>
-            <button type="button" id="random-kit-btn" class="flex-1 sm:flex-none font-mono-tech bg-[#17171E] text-neutral-200 border border-[#282834] hover:border-[#CCFF00] hover:text-[#CCFF00] rounded-xl text-xs font-bold uppercase tracking-widest px-5 py-3 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#CCFF00]">
+            <button type="button" id="random-kit-btn" class="text-center font-mono-tech bg-transparent text-neutral-200 border border-[#2C2C36] hover:border-[#CCFF00] hover:text-[#CCFF00] rounded-xl text-[11px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] px-5 py-2.5 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#CCFF00]">
               RASTGELE FORMA ↻
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Right Bento Spotlight: 3 Glowing Featured Jerseys -->
-      <div id="hero-spotlight" aria-label="Öne çıkan formalar" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4 min-w-0">
-        <div class="rounded-2xl border border-[#1E1E26] bg-[#111115] min-h-[260px] flex items-center justify-center font-mono-tech text-[10px] text-neutral-500 uppercase tracking-widest">
-          [ LOADING SPOTLIGHT... ]
+      <!-- Right Bento Spotlight: 3 Glowing Featured Jerseys on 3D Pedestals -->
+      <div id="hero-spotlight" aria-label="Öne çıkan formalar" class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4 min-w-0">
+        <div class="rounded-2xl border border-[#22222A] bg-[#121216] min-h-[280px] flex items-center justify-center font-mono-tech text-[10px] text-neutral-500 uppercase tracking-widest">
+          [ ARC // 01 ]
         </div>
-        <div class="hidden sm:flex rounded-2xl border border-[#1E1E26] bg-[#111115] min-h-[260px] items-center justify-center font-mono-tech text-[10px] text-neutral-500 uppercase tracking-widest">
-          [ LOADING SPOTLIGHT... ]
+        <div class="hidden sm:flex rounded-2xl border border-[#22222A] bg-[#121216] min-h-[280px] items-center justify-center font-mono-tech text-[10px] text-neutral-500 uppercase tracking-widest">
+          [ ARC // 02 ]
         </div>
-        <div class="hidden sm:flex rounded-2xl border border-[#1E1E26] bg-[#111115] min-h-[260px] items-center justify-center font-mono-tech text-[10px] text-neutral-500 uppercase tracking-widest">
-          [ LOADING SPOTLIGHT... ]
+        <div class="hidden sm:flex rounded-2xl border border-[#22222A] bg-[#121216] min-h-[280px] items-center justify-center font-mono-tech text-[10px] text-neutral-500 uppercase tracking-widest">
+          [ ARC // 03 ]
         </div>
       </div>
 
@@ -155,185 +147,192 @@
   </section>
 
   <!-- CATALOGUE SECTION -->
-  <section id="catalogue" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pb-14 space-y-5">
+  <section id="catalogue" class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-10 pb-16 space-y-5">
 
-    <!-- FLOATING GLASSMORPHIC HORIZONTAL FILTER DOCK (NO LEFT SIDEBAR) -->
-    <div id="filter-dock" class="sticky top-[64px] z-40 rounded-2xl bg-[#111115]/90 backdrop-blur-xl border border-[#22222C] p-3 sm:p-4 shadow-2xl shadow-black/50 space-y-3">
+    <!-- SINGLE-ROW FLOATING GLASSMORPHIC FILTER DOCK -->
+    <div id="filter-dock" class="sticky top-[56px] sm:top-[68px] z-40 rounded-2xl bg-[#111115]/92 backdrop-blur-xl border border-[#24242E] px-3 sm:px-5 py-2.5 sm:py-3 shadow-2xl shadow-black/60">
+      <div class="flex flex-wrap lg:flex-nowrap items-center gap-2.5 sm:gap-3 lg:gap-3.5">
 
-      <!-- Top Row: Search + Mobile Toggle + Desktop Colors/Sort/Reset -->
-      <div class="flex flex-wrap items-center gap-3">
-        <!-- Search -->
-        <div class="relative flex-1 min-w-[180px] sm:max-w-xs">
+        <!-- Search with inline magnifying glass icon -->
+        <div class="relative flex items-center flex-1 min-w-[120px] lg:flex-none lg:w-[195px]">
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 text-neutral-400 absolute left-0 pointer-events-none">
+            <circle cx="9" cy="9" r="6"></circle>
+            <path d="M13.5 13.5L17.5 17.5" stroke-linecap="round"></path>
+          </svg>
           <label for="search-input" class="sr-only" id="search-title-text">FORMA ARA</label>
-          <input type="text" id="search-input" autocomplete="off" placeholder="Takım, lig, sezon..." class="font-mono-tech w-full rounded-xl bg-[#0B0B0D] border border-[#24242E] pl-3.5 pr-8 py-2 text-base sm:text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-[#CCFF00] transition-colors">
-          <button type="button" id="clear-search-btn" aria-label="Aramayı temizle" class="hidden absolute right-2 top-1/2 -translate-y-1/2 font-mono-tech text-xs text-neutral-400 hover:text-[#CCFF00] px-1.5 py-0.5 cursor-pointer">
+          <input type="text" id="search-input" autocomplete="off" placeholder="ARŞİVDE ARA..." class="font-mono-tech w-full bg-transparent border-0 pl-6 pr-6 py-1.5 text-base sm:text-[11px] uppercase tracking-[0.08em] text-white placeholder-neutral-500 focus:outline-none">
+          <button type="button" id="clear-search-btn" aria-label="Aramayı temizle" class="hidden absolute right-0 top-1/2 -translate-y-1/2 font-mono-tech text-xs text-neutral-400 hover:text-[#CCFF00] px-1 cursor-pointer">
             ×
           </button>
         </div>
 
         <!-- Mobile-only Expand Filters Button -->
-        <button type="button" id="mobile-filter-toggle" aria-expanded="false" aria-controls="dock-expandable" aria-label="Filtre panelini aç veya kapat" class="sm:hidden font-mono-tech text-[11px] text-[#CCFF00] border border-[#262632] bg-[#0B0B0D] rounded-xl px-3 py-2 uppercase tracking-wider cursor-pointer flex items-center gap-2 shrink-0">
+        <button type="button" id="mobile-filter-toggle" aria-expanded="false" aria-controls="dock-expandable" aria-label="Filtre panelini aç veya kapat" class="sm:hidden font-mono-tech text-[11px] text-[#CCFF00] border border-[#2C2C36] bg-[#0B0B0D] rounded-xl px-3 py-1.5 uppercase tracking-wider cursor-pointer flex items-center gap-2 shrink-0">
           <span id="mobile-filter-label">FİLTRE</span>
           <span id="stats-total-mobile" class="bg-[#CCFF00] text-black font-bold px-1.5 py-0.5 rounded text-[10px] tabular-nums">0</span>
         </button>
 
-        <!-- Expandable Controls (Always visible on sm+, toggleable on mobile) -->
-        <div id="dock-expandable" class="hidden sm:flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 w-full sm:w-auto sm:flex-1 sm:justify-between pt-2 sm:pt-0 border-t sm:border-t-0 border-[#1E1E26]">
+        <!-- Expandable Dock Controls -->
+        <div id="dock-expandable" class="hidden sm:flex flex-col lg:flex-row sm:flex-wrap lg:flex-nowrap sm:items-center gap-3 w-full lg:w-auto lg:flex-1 lg:justify-between pt-3 lg:pt-0 border-t lg:border-t-0 border-[#1E1E26] min-w-0">
 
-          <!-- Color Matrix Dots + OR/AND Pill -->
-          <fieldset class="flex flex-wrap items-center gap-2.5">
-            <legend class="sr-only" id="color-filter-text">RENKLER</legend>
-            <div class="flex items-center gap-2">
+          <!-- Divider + 8 Color Dots + Segmented VEYA / VE Toggle -->
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <span class="hidden lg:block w-px h-5 bg-[#262630]" aria-hidden="true"></span>
+
+            <fieldset class="flex items-center gap-2">
+              <legend class="sr-only" id="color-filter-text">RENKLER</legend>
               <div class="relative">
                 <input type="checkbox" id="color-red" value="red" class="filter-color color-checkbox sr-only">
-                <label for="color-red" title="Kırmızı" class="color-dot-label block w-5 h-5 rounded-full swatch-red cursor-pointer transition-transform hover:scale-110">
+                <label for="color-red" title="Kırmızı" class="color-dot-label block w-4 h-4 rounded-full swatch-red cursor-pointer transition-transform hover:scale-110">
                   <span id="lbl-red" class="sr-only">Kırmızı</span>
                 </label>
               </div>
               <div class="relative">
                 <input type="checkbox" id="color-orange" value="orange" class="filter-color color-checkbox sr-only">
-                <label for="color-orange" title="Turuncu" class="color-dot-label block w-5 h-5 rounded-full swatch-orange cursor-pointer transition-transform hover:scale-110">
+                <label for="color-orange" title="Turuncu" class="color-dot-label block w-4 h-4 rounded-full swatch-orange cursor-pointer transition-transform hover:scale-110">
                   <span id="lbl-orange" class="sr-only">Turuncu</span>
                 </label>
               </div>
               <div class="relative">
                 <input type="checkbox" id="color-yellow" value="yellow" class="filter-color color-checkbox sr-only">
-                <label for="color-yellow" title="Sarı" class="color-dot-label block w-5 h-5 rounded-full swatch-yellow cursor-pointer transition-transform hover:scale-110">
+                <label for="color-yellow" title="Sarı" class="color-dot-label block w-4 h-4 rounded-full swatch-yellow cursor-pointer transition-transform hover:scale-110">
                   <span id="lbl-yellow" class="sr-only">Sarı</span>
                 </label>
               </div>
               <div class="relative">
                 <input type="checkbox" id="color-green" value="green" class="filter-color color-checkbox sr-only">
-                <label for="color-green" title="Yeşil" class="color-dot-label block w-5 h-5 rounded-full swatch-green cursor-pointer transition-transform hover:scale-110">
+                <label for="color-green" title="Yeşil" class="color-dot-label block w-4 h-4 rounded-full swatch-green cursor-pointer transition-transform hover:scale-110">
                   <span id="lbl-green" class="sr-only">Yeşil</span>
                 </label>
               </div>
               <div class="relative">
                 <input type="checkbox" id="color-blue" value="blue" class="filter-color color-checkbox sr-only">
-                <label for="color-blue" title="Mavi" class="color-dot-label block w-5 h-5 rounded-full swatch-blue cursor-pointer transition-transform hover:scale-110">
+                <label for="color-blue" title="Mavi" class="color-dot-label block w-4 h-4 rounded-full swatch-blue cursor-pointer transition-transform hover:scale-110">
                   <span id="lbl-blue" class="sr-only">Mavi</span>
                 </label>
               </div>
               <div class="relative">
                 <input type="checkbox" id="color-purple" value="purple" class="filter-color color-checkbox sr-only">
-                <label for="color-purple" title="Mor" class="color-dot-label block w-5 h-5 rounded-full swatch-purple cursor-pointer transition-transform hover:scale-110">
+                <label for="color-purple" title="Mor" class="color-dot-label block w-4 h-4 rounded-full swatch-purple cursor-pointer transition-transform hover:scale-110">
                   <span id="lbl-purple" class="sr-only">Mor</span>
                 </label>
               </div>
               <div class="relative">
                 <input type="checkbox" id="color-white" value="white" class="filter-color color-checkbox sr-only">
-                <label for="color-white" title="Beyaz" class="color-dot-label block w-5 h-5 rounded-full swatch-white cursor-pointer transition-transform hover:scale-110">
+                <label for="color-white" title="Beyaz" class="color-dot-label block w-4 h-4 rounded-full swatch-white cursor-pointer transition-transform hover:scale-110">
                   <span id="lbl-white" class="sr-only">Beyaz</span>
                 </label>
               </div>
               <div class="relative">
                 <input type="checkbox" id="color-black" value="black" class="filter-color color-checkbox sr-only">
-                <label for="color-black" title="Siyah" class="color-dot-label block w-5 h-5 rounded-full swatch-black cursor-pointer transition-transform hover:scale-110">
+                <label for="color-black" title="Siyah" class="color-dot-label block w-4 h-4 rounded-full swatch-black cursor-pointer transition-transform hover:scale-110">
                   <span id="lbl-black" class="sr-only">Siyah</span>
                 </label>
               </div>
+            </fieldset>
+
+            <!-- Segmented VEYA / VE Toggle -->
+            <div role="group" aria-label="Renk eşleşme mantığı" class="mode-toggle-group">
+              <button type="button" id="color-mode-or-btn" data-mode="or" aria-pressed="true" class="mode-seg is-active">VEYA</button>
+              <button type="button" id="color-mode-and-btn" data-mode="and" aria-pressed="false" class="mode-seg">VE</button>
             </div>
 
-            <button type="button" id="color-mode-toggle" data-mode="or" aria-pressed="false" title="Renk eşleşme mantığı" class="font-mono-tech text-[10px] rounded-full border border-[#282834] bg-[#0B0B0D] hover:border-[#CCFF00] text-neutral-300 px-2.5 py-1 uppercase tracking-wider cursor-pointer transition-colors">
-              VEYA
+            <span class="hidden lg:block w-px h-5 bg-[#262630]" aria-hidden="true"></span>
+          </div>
+
+          <!-- Underline League Tabs -->
+          <fieldset id="league-dock-row" class="flex items-center gap-3.5 overflow-x-auto no-scrollbar min-w-0">
+            <legend class="sr-only" id="league-filter-text">LİGLER</legend>
+            <button type="button" id="all-leagues-btn" class="league-tab league-tab-active font-mono-tech text-[11px] uppercase tracking-[0.08em] whitespace-nowrap cursor-pointer shrink-0">
+              TÜMÜ
             </button>
+            <div class="shrink-0">
+              <input type="checkbox" id="lg-superlig" value="superlig" class="filter-league league-checkbox sr-only">
+              <label for="lg-superlig" title="Trendyol Süper Lig" class="league-tab block font-mono-tech text-[11px] uppercase tracking-[0.08em] text-neutral-400 hover:text-white whitespace-nowrap cursor-pointer">
+                <span class="lg-txt" data-slug="superlig" data-short="true">SÜPER LİG</span>
+              </label>
+            </div>
+            <div class="shrink-0">
+              <input type="checkbox" id="lg-premierleague" value="premierleague" class="filter-league league-checkbox sr-only">
+              <label for="lg-premierleague" title="Premier League" class="league-tab block font-mono-tech text-[11px] uppercase tracking-[0.08em] text-neutral-400 hover:text-white whitespace-nowrap cursor-pointer">
+                <span class="lg-txt" data-slug="premierleague" data-short="true" lang="en">PREMIER</span>
+              </label>
+            </div>
+            <div class="shrink-0">
+              <input type="checkbox" id="lg-laliga" value="laliga" class="filter-league league-checkbox sr-only">
+              <label for="lg-laliga" title="La Liga" class="league-tab block font-mono-tech text-[11px] uppercase tracking-[0.08em] text-neutral-400 hover:text-white whitespace-nowrap cursor-pointer">
+                <span class="lg-txt" data-slug="laliga" data-short="true" lang="en">LA LIGA</span>
+              </label>
+            </div>
+            <div class="shrink-0">
+              <input type="checkbox" id="lg-seriea" value="seriea" class="filter-league league-checkbox sr-only">
+              <label for="lg-seriea" title="Serie A" class="league-tab block font-mono-tech text-[11px] uppercase tracking-[0.08em] text-neutral-400 hover:text-white whitespace-nowrap cursor-pointer">
+                <span class="lg-txt" data-slug="seriea" data-short="true" lang="en">SERIE A</span>
+              </label>
+            </div>
+            <div class="shrink-0">
+              <input type="checkbox" id="lg-bundesliga" value="bundesliga" class="filter-league league-checkbox sr-only">
+              <label for="lg-bundesliga" title="Bundesliga" class="league-tab block font-mono-tech text-[11px] uppercase tracking-[0.08em] text-neutral-400 hover:text-white whitespace-nowrap cursor-pointer">
+                <span class="lg-txt" data-slug="bundesliga" data-short="true" lang="en">BUNDESLIGA</span>
+              </label>
+            </div>
+            <div class="shrink-0">
+              <input type="checkbox" id="lg-ligue1" value="ligue1" class="filter-league league-checkbox sr-only">
+              <label for="lg-ligue1" title="Ligue 1" class="league-tab block font-mono-tech text-[11px] uppercase tracking-[0.08em] text-neutral-400 hover:text-white whitespace-nowrap cursor-pointer">
+                <span class="lg-txt" data-slug="ligue1" data-short="true" lang="en">LIGUE 1</span>
+              </label>
+            </div>
+            <div class="shrink-0">
+              <input type="checkbox" id="lg-other" value="other" class="filter-league league-checkbox sr-only">
+              <label for="lg-other" title="Diğer Ligler / Retro" class="league-tab block font-mono-tech text-[11px] uppercase tracking-[0.08em] text-neutral-400 hover:text-white whitespace-nowrap cursor-pointer">
+                <span class="lg-txt" data-slug="other" data-short="true">DİĞER</span>
+              </label>
+            </div>
           </fieldset>
 
-          <!-- Right Controls: Fav, Sort, Total Badge, Reset -->
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <label class="inline-flex items-center gap-1.5 rounded-xl border border-[#24242E] bg-[#0B0B0D] px-2.5 py-1.5 text-[11px] font-mono-tech text-neutral-300 uppercase tracking-wider cursor-pointer hover:border-[#CCFF00] transition-colors">
-              <input type="checkbox" id="filter-favorites" class="accent-[#CCFF00] w-3.5 h-3.5 cursor-pointer">
-              <span id="lbl-fav-only">FAVORİLER</span>
-            </label>
+          <!-- Compact Right Cluster: Hidden fav checkbox (synced w/ header), Sort, Count, Reset -->
+          <div class="flex items-center gap-2 shrink-0">
+            <input type="checkbox" id="filter-favorites" class="sr-only" aria-label="Sadece favoriler">
 
             <label for="sort-select" id="sort-label" class="sr-only">SIRALA</label>
-            <select id="sort-select" aria-label="Sıralama" class="font-mono-tech rounded-xl bg-[#0B0B0D] border border-[#24242E] text-neutral-200 text-[11px] px-2.5 py-1.5 uppercase tracking-wider focus:outline-none focus:border-[#CCFF00] cursor-pointer">
+            <select id="sort-select" aria-label="Sıralama" class="font-mono-tech rounded-lg bg-[#0B0B0D] border border-[#262630] text-neutral-300 text-[10px] px-2 py-1 uppercase tracking-wider focus:outline-none focus:border-[#CCFF00] cursor-pointer">
               <option value="default">VARSAYILAN</option>
-              <option value="team-asc">TAKIM A–Z</option>
-              <option value="team-desc">TAKIM Z–A</option>
-              <option value="season-desc">YENİ SEZON</option>
+              <option value="team-asc">A–Z</option>
+              <option value="team-desc">Z–A</option>
+              <option value="season-desc">YENİ</option>
             </select>
 
-            <span id="stats-total" aria-live="polite" class="hidden sm:inline-flex items-center font-mono-tech bg-[#CCFF00] text-black text-xs font-bold px-2.5 py-1 rounded-lg tabular-nums">
+            <span id="stats-total" aria-live="polite" class="hidden sm:inline-flex items-center font-mono-tech bg-[#CCFF00] text-black text-[11px] font-bold px-2 py-0.5 rounded-md tabular-nums">
               0
             </span>
 
-            <button type="button" id="reset-filters-btn" class="hidden font-mono-tech text-[10px] text-neutral-200 hover:text-[#CCFF00] border border-[#282834] bg-[#0B0B0D] rounded-xl px-2.5 py-1.5 uppercase tracking-wider cursor-pointer transition-colors">
+            <button type="button" id="reset-filters-btn" class="hidden font-mono-tech text-[10px] text-neutral-200 hover:text-[#CCFF00] border border-[#2C2C36] bg-[#0B0B0D] rounded-lg px-2 py-1 uppercase tracking-wider cursor-pointer transition-colors">
               SIFIRLA
             </button>
           </div>
+
         </div>
       </div>
-
-      <!-- Row 2: Horizontal League Filter Pills -->
-      <fieldset id="league-dock-row" class="hidden sm:flex items-center gap-2 overflow-x-auto no-scrollbar pt-2 border-t border-[#1C1C24]">
-        <legend class="sr-only" id="league-filter-text">LİGLER</legend>
-        <button type="button" id="all-leagues-btn" class="font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1 rounded-full border border-[#CCFF00] bg-[#CCFF00]/10 text-[#CCFF00] whitespace-nowrap cursor-pointer transition-colors shrink-0">
-          TÜMÜ
-        </button>
-        <div class="shrink-0">
-          <input type="checkbox" id="lg-superlig" value="superlig" class="filter-league league-checkbox sr-only">
-          <label for="lg-superlig" class="league-pill block font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1 rounded-full border border-[#24242E] bg-[#0B0B0D] text-neutral-300 hover:border-neutral-500 whitespace-nowrap cursor-pointer transition-colors">
-            <span class="lg-txt" data-slug="superlig">Trendyol Süper Lig</span>
-          </label>
-        </div>
-        <div class="shrink-0">
-          <input type="checkbox" id="lg-premierleague" value="premierleague" class="filter-league league-checkbox sr-only">
-          <label for="lg-premierleague" class="league-pill block font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1 rounded-full border border-[#24242E] bg-[#0B0B0D] text-neutral-300 hover:border-neutral-500 whitespace-nowrap cursor-pointer transition-colors">
-            <span class="lg-txt" data-slug="premierleague" lang="en">Premier League</span>
-          </label>
-        </div>
-        <div class="shrink-0">
-          <input type="checkbox" id="lg-laliga" value="laliga" class="filter-league league-checkbox sr-only">
-          <label for="lg-laliga" class="league-pill block font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1 rounded-full border border-[#24242E] bg-[#0B0B0D] text-neutral-300 hover:border-neutral-500 whitespace-nowrap cursor-pointer transition-colors">
-            <span class="lg-txt" data-slug="laliga" lang="en">La Liga</span>
-          </label>
-        </div>
-        <div class="shrink-0">
-          <input type="checkbox" id="lg-seriea" value="seriea" class="filter-league league-checkbox sr-only">
-          <label for="lg-seriea" class="league-pill block font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1 rounded-full border border-[#24242E] bg-[#0B0B0D] text-neutral-300 hover:border-neutral-500 whitespace-nowrap cursor-pointer transition-colors">
-            <span class="lg-txt" data-slug="seriea" lang="en">Serie A</span>
-          </label>
-        </div>
-        <div class="shrink-0">
-          <input type="checkbox" id="lg-bundesliga" value="bundesliga" class="filter-league league-checkbox sr-only">
-          <label for="lg-bundesliga" class="league-pill block font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1 rounded-full border border-[#24242E] bg-[#0B0B0D] text-neutral-300 hover:border-neutral-500 whitespace-nowrap cursor-pointer transition-colors">
-            <span class="lg-txt" data-slug="bundesliga" lang="en">Bundesliga</span>
-          </label>
-        </div>
-        <div class="shrink-0">
-          <input type="checkbox" id="lg-ligue1" value="ligue1" class="filter-league league-checkbox sr-only">
-          <label for="lg-ligue1" class="league-pill block font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1 rounded-full border border-[#24242E] bg-[#0B0B0D] text-neutral-300 hover:border-neutral-500 whitespace-nowrap cursor-pointer transition-colors">
-            <span class="lg-txt" data-slug="ligue1" lang="en">Ligue 1</span>
-          </label>
-        </div>
-        <div class="shrink-0">
-          <input type="checkbox" id="lg-other" value="other" class="filter-league league-checkbox sr-only">
-          <label for="lg-other" class="league-pill block font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1 rounded-full border border-[#24242E] bg-[#0B0B0D] text-neutral-300 hover:border-neutral-500 whitespace-nowrap cursor-pointer transition-colors">
-            <span class="lg-txt" data-slug="other">Diğer Ligler / Retro</span>
-          </label>
-        </div>
-      </fieldset>
     </div>
 
     <!-- Active Filter Chips Bar -->
-    <div id="active-chips" class="flex flex-wrap items-center gap-2 min-h-[24px] px-1">
-      <span id="toolbar-hint" class="font-mono-tech text-[11px] text-neutral-400 uppercase tracking-wider">
+    <div id="active-chips" class="flex flex-wrap items-center gap-2 min-h-[20px] px-1">
+      <span id="toolbar-hint" class="font-mono-tech text-[10px] text-neutral-500 uppercase tracking-[0.14em]">
         TÜM ARŞİV GÖSTERİLİYOR
       </span>
     </div>
 
-    <!-- 4-COLUMN SPACIOUS PEDESTAL JERSEY GRID -->
+    <!-- 4-COLUMN SPACIOUS 3D PEDESTAL JERSEY GRID -->
     <main class="w-full min-w-0 space-y-6">
       <h2 id="catalogue-heading" class="sr-only">Forma Kataloğu</h2>
-      <div id="kit-grid" class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <div id="kit-grid" class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <p id="loading-text" class="font-mono-tech text-xs text-neutral-400 col-span-full uppercase tracking-widest py-10">
           [SYS] KITHUE ARŞİVİ BULUTTAN SENKRONİZE EDİLİYOR...
         </p>
       </div>
 
       <!-- Empty state -->
-      <div id="empty-state" class="hidden rounded-2xl text-center py-16 sm:py-20 px-6 border border-dashed border-[#262630] bg-[#111115] space-y-4">
+      <div id="empty-state" class="hidden rounded-2xl text-center py-16 sm:py-20 px-6 border border-dashed border-[#262630] bg-[#121216] space-y-4">
         <p class="font-mono-tech text-lg text-[#CCFF00]">[ 00 ]</p>
         <h3 id="empty-title" class="text-sm font-bold text-white uppercase tracking-widest">
           EŞLEŞEN FORMA BULUNAMADI
@@ -366,7 +365,7 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="rounded-2xl border border-[#1E1E26] bg-[#111115] p-6 sm:p-7 space-y-3 hover:border-[#2E2E3A] transition-colors">
+        <div class="rounded-2xl border border-[#22222A] bg-[#121216] p-6 sm:p-7 space-y-3 hover:border-[#323240] transition-colors">
           <span class="font-mono-tech text-xs font-bold text-[#CCFF00] tracking-widest block">01 //</span>
           <h3 id="card1-title" class="text-base font-bold uppercase tracking-wide text-white">
             RENK HARMONİSİ
@@ -376,7 +375,7 @@
           </p>
         </div>
 
-        <div class="rounded-2xl border border-[#1E1E26] bg-[#111115] p-6 sm:p-7 space-y-3 hover:border-[#2E2E3A] transition-colors">
+        <div class="rounded-2xl border border-[#22222A] bg-[#121216] p-6 sm:p-7 space-y-3 hover:border-[#323240] transition-colors">
           <span class="font-mono-tech text-xs font-bold text-[#CCFF00] tracking-widest block">02 //</span>
           <h3 id="card2-title" class="text-base font-bold uppercase tracking-wide text-white">
             KUMAŞ TEKNOLOJİSİ
@@ -386,7 +385,7 @@
           </p>
         </div>
 
-        <div class="rounded-2xl border border-[#1E1E26] bg-[#111115] p-6 sm:p-7 space-y-3 hover:border-[#2E2E3A] transition-colors">
+        <div class="rounded-2xl border border-[#22222A] bg-[#121216] p-6 sm:p-7 space-y-3 hover:border-[#323240] transition-colors">
           <span class="font-mono-tech text-xs font-bold text-[#CCFF00] tracking-widest block">03 //</span>
           <h3 id="card3-title" class="text-base font-bold uppercase tracking-wide text-white">
             TRİBÜNDEN SOKAĞA
@@ -421,7 +420,7 @@
 
   <!-- NATIVE KIT DETAIL & HUE MATCHER MODAL -->
   <dialog id="kit-modal" aria-labelledby="modal-team">
-    <div class="rounded-2xl bg-[#111115] border border-[#262632] overflow-hidden max-h-[90vh] flex flex-col shadow-2xl">
+    <div class="rounded-2xl bg-[#121216] border border-[#282834] overflow-hidden max-h-[90vh] flex flex-col shadow-2xl">
       <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-[#1E1E26] bg-[#0B0B0D]">
         <div class="flex items-center gap-2.5 min-w-0">
           <span id="modal-league" class="font-mono-tech text-[10px] text-[#CCFF00] border border-[#CCFF00]/35 bg-[#CCFF00]/8 rounded px-2 py-0.5 uppercase tracking-wider"></span>
@@ -433,9 +432,13 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 overflow-y-auto">
-        <div id="modal-stage" class="jersey-stage stage-glow-black border-b md:border-b-0 md:border-r border-[#1E1E26] aspect-[4/5] md:aspect-auto flex items-center justify-center overflow-hidden p-6 sm:p-8">
-          <img id="modal-img" src="" alt="" class="jersey-cutout-img w-full h-full object-contain object-center max-h-[55vh] md:max-h-[68vh]">
-          <span class="jersey-pedestal-shelf" aria-hidden="true"></span>
+        <div id="modal-stage" class="jersey-stage stage-glow-black border-b md:border-b-0 md:border-r border-[#1E1E26] aspect-[4/5] md:aspect-auto flex items-end justify-center overflow-hidden px-6 pt-8 pb-[52px]">
+          <img id="modal-img" src="" alt="" class="jersey-cutout-img w-full h-full object-contain object-bottom max-h-[50vh] md:max-h-[62vh]">
+          <div class="pedestal-wrap pedestal-wrap-modal" aria-hidden="true">
+            <div class="pedestal-top"></div>
+            <div class="pedestal-front"></div>
+            <div class="pedestal-shadow"></div>
+          </div>
         </div>
 
         <div class="p-5 sm:p-7 flex flex-col justify-between gap-6">
@@ -476,6 +479,6 @@
     </div>
   </dialog>
 
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=20261227b" defer></script>
 </body>
 </html>

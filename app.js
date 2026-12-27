@@ -161,30 +161,27 @@
       navCatalogue: 'KATALOG',
       navManifesto: 'MANİFESTO',
       favHeader: 'FAV',
-      favOnly: 'FAVORİLER',
-      heroBadge: 'KÜRATÖRLÜ FORMA ARŞİVİ',
       heroTitleLine1: 'SOKAK MODASI VE ',
-      heroTitleAccent: 'FORMA KÜLTÜRÜ',
-      heroDesc: 'Yapay algoritmalardan uzak, doğrudan tribün estetiğine ve renk uyumuna odaklanan bağımsız dijital lookbook. Stiline uygun ikonik futbol formalarını keşfet.',
+      heroTitleLine2: 'FORMA KÜLTÜRÜ',
       btnExplore: 'KATALOĞU KEŞFET ↓',
       btnRandom: 'RASTGELE FORMA ↻',
       spectrumLabel: 'HIZLI RENK SPEKTRUMU',
-      spectrumAll: 'TÜM RENKLER',
+      spectrumAll: '[ TÜM RENKLER ]',
       mobileFilter: 'FİLTRE',
       allLeagues: 'TÜMÜ',
       resetBtn: 'SIFIRLA',
       emptyResetBtn: 'FİLTRELERİ SIFIRLA',
       searchTitle: 'FORMA ARA',
-      searchPlaceholder: 'Takım, lig, sezon...',
+      searchPlaceholder: 'ARŞİVDE ARA...',
       colorTitle: 'RENKLER',
       colorModeOr: 'VEYA',
       colorModeAnd: 'VE',
       leagueTitle: 'LİGLER',
       sortLabel: 'SIRALA',
-      sortDefault: 'VARSAYILAN',
-      sortTeamAsc: 'TAKIM A–Z',
-      sortTeamDesc: 'TAKIM Z–A',
-      sortSeasonDesc: 'YENİ SEZON',
+      sortDefault: 'SIRALA',
+      sortTeamAsc: 'A–Z',
+      sortTeamDesc: 'Z–A',
+      sortSeasonDesc: 'YENİ',
       allShownHint: 'TÜM ARŞİV GÖSTERİLİYOR',
       emptyTitle: 'EŞLEŞEN FORMA BULUNAMADI',
       emptyDesc: 'Farklı bir kombinasyon görmek için arama kelimesini değiştirmeyi veya seçili filtreleri kaldırmayı deneyin.',
@@ -214,36 +211,33 @@
       favAriaAdd: 'favorilere ekle',
       favAriaRemove: 'favorilerden çıkar',
       outfitPreviewTitle: 'Önerilen kombin paleti',
-      telemetryFmt: (kits, clubs) => `ARC-01 // ${kits} FORMA // ${clubs} KULÜP // 06 LİG`
+      telemetryFmt: (kits, clubs) => `ARCHIVE // ARC-01 // ${kits} FORMA // ${clubs} KULÜP // 06 LİG`
     },
     en: {
       navCatalogue: 'CATALOGUE',
       navManifesto: 'MANIFESTO',
       favHeader: 'FAV',
-      favOnly: 'FAVORITES',
-      heroBadge: 'CURATED KIT ARCHIVE',
       heroTitleLine1: 'STREETWEAR & ',
-      heroTitleAccent: 'KIT CULTURE',
-      heroDesc: 'An independent digital lookbook stripped of artificial algorithms, focused strictly on terrace aesthetics and color balance. Discover iconic football shirts tailored to your style.',
+      heroTitleLine2: 'KIT CULTURE',
       btnExplore: 'EXPLORE CATALOGUE ↓',
       btnRandom: 'RANDOM KIT ↻',
       spectrumLabel: 'QUICK HUE SPECTRUM',
-      spectrumAll: 'ALL HUES',
+      spectrumAll: '[ ALL HUES ]',
       mobileFilter: 'FILTER',
       allLeagues: 'ALL',
       resetBtn: 'RESET',
       emptyResetBtn: 'RESET FILTERS',
       searchTitle: 'SEARCH KIT',
-      searchPlaceholder: 'Team, league, season...',
+      searchPlaceholder: 'SEARCH ARCHIVE...',
       colorTitle: 'COLORS',
       colorModeOr: 'OR',
       colorModeAnd: 'AND',
       leagueTitle: 'LEAGUES',
       sortLabel: 'SORT',
-      sortDefault: 'DEFAULT',
-      sortTeamAsc: 'TEAM A–Z',
-      sortTeamDesc: 'TEAM Z–A',
-      sortSeasonDesc: 'NEWEST SEASON',
+      sortDefault: 'SORT',
+      sortTeamAsc: 'A–Z',
+      sortTeamDesc: 'Z–A',
+      sortSeasonDesc: 'NEWEST',
       allShownHint: 'SHOWING FULL ARCHIVE',
       emptyTitle: 'NO MATCHING KITS FOUND',
       emptyDesc: 'Try adjusting your search keywords or clearing active filters to explore more shirts.',
@@ -273,7 +267,7 @@
       favAriaAdd: 'add to favorites',
       favAriaRemove: 'remove from favorites',
       outfitPreviewTitle: 'Suggested outfit palette',
-      telemetryFmt: (kits, clubs) => `ARC-01 // ${kits} KITS // ${clubs} CLUBS // 06 LEAGUES`
+      telemetryFmt: (kits, clubs) => `ARCHIVE // ARC-01 // ${kits} KITS // ${clubs} CLUBS // 06 LEAGUES`
     }
   };
 
@@ -360,8 +354,31 @@
     }
   }
 
-  function formatLeagueName(slug, lang) {
+  function formatLeagueName(slug, lang, shortForm) {
     const cleanSlug = (slug || 'other').toLowerCase().trim();
+    if (shortForm) {
+      const shortNames = {
+        tr: {
+          superlig: 'SÜPER LİG',
+          premierleague: 'PREMIER',
+          laliga: 'LA LIGA',
+          seriea: 'SERIE A',
+          bundesliga: 'BUNDESLIGA',
+          ligue1: 'LIGUE 1',
+          other: 'DİĞER'
+        },
+        en: {
+          superlig: 'SÜPER LİG',
+          premierleague: 'PREMIER',
+          laliga: 'LA LIGA',
+          seriea: 'SERIE A',
+          bundesliga: 'BUNDESLIGA',
+          ligue1: 'LIGUE 1',
+          other: 'OTHER'
+        }
+      };
+      return (shortNames[lang] && shortNames[lang][cleanSlug]) ? shortNames[lang][cleanSlug] : cleanSlug;
+    }
     const names = {
       tr: {
         superlig: 'Trendyol Süper Lig',
@@ -400,6 +417,26 @@
 
   function getPrimaryColor(colors) {
     return colors[0] && COLOR_META[colors[0]] ? colors[0] : 'black';
+  }
+
+  function createPedestal(variant) {
+    const wrap = document.createElement('div');
+    wrap.className = variant === 'spotlight'
+      ? 'pedestal-wrap pedestal-wrap-spotlight'
+      : 'pedestal-wrap';
+    wrap.setAttribute('aria-hidden', 'true');
+
+    const top = document.createElement('div');
+    top.className = 'pedestal-top';
+
+    const front = document.createElement('div');
+    front.className = 'pedestal-front';
+
+    const shadow = document.createElement('div');
+    shadow.className = 'pedestal-shadow';
+
+    wrap.append(top, front, shadow);
+    return wrap;
   }
 
   function localizeKitName(rawName, lang) {
@@ -481,7 +518,7 @@
     const favStar = document.getElementById('fav-header-star');
     const isPressed = Boolean(favOnlyCheckbox && favOnlyCheckbox.checked);
 
-    setText('fav-header-count', String(favoriteIds.size));
+    setText('fav-header-count', String(favoriteIds.size).padStart(2, '0'));
     if (favBtn) {
       favBtn.setAttribute('aria-pressed', String(isPressed));
       favBtn.classList.toggle('border-[#CCFF00]', isPressed);
@@ -584,28 +621,31 @@
     }
   }
 
-  function updateColorModeButton() {
-    const btn = document.getElementById('color-mode-toggle');
-    if (!btn) return;
+  function updateColorModeButtons() {
     const dict = translations[currentLang];
+    const orBtn = document.getElementById('color-mode-or-btn');
+    const andBtn = document.getElementById('color-mode-and-btn');
     const isAnd = colorMode === 'and';
-    btn.dataset.mode = colorMode;
-    btn.textContent = isAnd ? dict.colorModeAnd : dict.colorModeOr;
-    btn.setAttribute('aria-pressed', String(isAnd));
-    btn.classList.toggle('border-[#CCFF00]', isAnd);
-    btn.classList.toggle('text-[#CCFF00]', isAnd);
+
+    if (orBtn) {
+      orBtn.textContent = dict.colorModeOr;
+      orBtn.classList.toggle('is-active', !isAnd);
+      orBtn.setAttribute('aria-pressed', String(!isAnd));
+    }
+    if (andBtn) {
+      andBtn.textContent = dict.colorModeAnd;
+      andBtn.classList.toggle('is-active', isAnd);
+      andBtn.setAttribute('aria-pressed', String(isAnd));
+    }
   }
 
-  function updateAllLeaguesPill(selectedLeagues) {
+  function updateAllLeaguesTab(selectedLeagues) {
     const allBtn = document.getElementById('all-leagues-btn');
     if (!allBtn) return;
     const active = selectedLeagues.length === 0;
-    allBtn.classList.toggle('border-[#CCFF00]', active);
-    allBtn.classList.toggle('bg-[#CCFF00]/10', active);
-    allBtn.classList.toggle('text-[#CCFF00]', active);
-    allBtn.classList.toggle('border-[#24242E]', !active);
-    allBtn.classList.toggle('bg-[#0B0B0D]', !active);
-    allBtn.classList.toggle('text-neutral-300', !active);
+    allBtn.classList.toggle('league-tab-active', active);
+    allBtn.classList.toggle('text-white', active);
+    allBtn.classList.toggle('text-neutral-400', !active);
   }
 
   function updateSpectrumUI(selectedColors) {
@@ -613,14 +653,13 @@
     const badge = document.getElementById('spectrum-active-badge');
     if (badge) {
       badge.textContent = selectedColors.length > 0
-        ? selectedColors.map((c) => formatColorLabel(c, currentLang)).join(' + ')
+        ? `[ ${selectedColors.map((c) => formatColorLabel(c, currentLang)).join(' + ')} ]`
         : dict.spectrumAll;
     }
     document.querySelectorAll('.spectrum-btn').forEach((btn) => {
       const c = btn.getAttribute('data-spectrum-color');
       const isSelected = selectedColors.includes(c);
-      btn.classList.toggle('ring-2', isSelected);
-      btn.classList.toggle('ring-[#CCFF00]', isSelected);
+      btn.classList.toggle('is-active', isSelected);
       btn.setAttribute('aria-pressed', String(isSelected));
     });
   }
@@ -660,43 +699,39 @@
 
       const cardBtn = document.createElement('button');
       cardBtn.type = 'button';
-      cardBtn.className = 'group rounded-2xl border border-[#1E1E26] hover:border-[#CCFF00]/75 bg-[#111115] overflow-hidden flex flex-col justify-between text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#CCFF00]';
+      cardBtn.className = 'group rounded-2xl border border-[#22222A] hover:border-[#CCFF00]/70 bg-[#121216] overflow-hidden flex flex-col justify-between text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#CCFF00]';
       cardBtn.setAttribute('aria-label', `${teamName} — ${kitNameLocalized} ${seasonText}`);
       cardBtn.addEventListener('click', () => openKitModal(kit));
 
       const stage = document.createElement('div');
-      stage.className = `jersey-stage ${glowCls} aspect-[4/5] w-full flex items-center justify-center p-5 overflow-hidden`;
+      stage.className = `jersey-stage ${glowCls} flex-1 min-h-[215px] w-full flex items-end justify-center px-4 pt-6 pb-[36px]`;
 
       const img = document.createElement('img');
       img.src = imageUrl;
       img.alt = `${teamName} ${seasonText} ${kitNameLocalized}`.trim();
       img.decoding = 'async';
       img.referrerPolicy = 'no-referrer';
-      img.className = 'jersey-cutout-img h-full w-full object-contain object-center transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-[1.05]';
+      img.className = 'jersey-cutout-img max-h-[185px] w-full object-contain object-bottom transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-[1.04]';
       img.addEventListener('error', () => {
         img.src = FALLBACK_KIT_SVG;
       }, { once: true });
 
-      const shelf = document.createElement('span');
-      shelf.className = 'jersey-pedestal-shelf';
-      shelf.setAttribute('aria-hidden', 'true');
-
-      stage.append(img, shelf);
+      stage.append(img, createPedestal('spotlight'));
 
       const meta = document.createElement('div');
-      meta.className = 'p-3.5 border-t border-[#1C1C24] space-y-1 bg-[#111115]';
+      meta.className = 'px-3.5 py-3 border-t border-[#1D1D25] bg-[#121216] space-y-0.5';
 
-      const teamEl = document.createElement('div');
-      teamEl.className = 'text-xs font-bold text-white uppercase tracking-tight truncate group-hover:text-[#CCFF00] transition-colors';
-      if (isEnglishTeam) teamEl.setAttribute('lang', 'en');
-      teamEl.textContent = teamName;
+      const line1 = document.createElement('div');
+      line1.className = 'font-mono-tech text-[10px] font-bold text-white uppercase tracking-wider truncate group-hover:text-[#CCFF00] transition-colors';
+      if (isEnglishTeam) line1.setAttribute('lang', 'en');
+      line1.textContent = teamName;
 
-      const subEl = document.createElement('div');
-      subEl.className = 'font-mono-tech text-[10px] text-neutral-400 uppercase tracking-wider truncate';
-      if (leagueSlug !== 'superlig' && leagueSlug !== 'other') subEl.setAttribute('lang', 'en');
-      subEl.textContent = `${seasonText} // ${formatLeagueName(leagueSlug, currentLang)}`;
+      const line2 = document.createElement('div');
+      line2.className = 'font-mono-tech text-[9.5px] text-neutral-400 uppercase tracking-wider truncate';
+      if (leagueSlug !== 'superlig' && leagueSlug !== 'other') line2.setAttribute('lang', 'en');
+      line2.textContent = `${seasonText} // ${formatLeagueName(leagueSlug, currentLang, true)}`;
 
-      meta.append(teamEl, subEl);
+      meta.append(line1, line2);
       cardBtn.append(stage, meta);
       container.append(cardBtn);
     });
@@ -711,20 +746,15 @@
 
     setText('nav-catalogue', dict.navCatalogue);
     setText('nav-manifesto', dict.navManifesto);
-    setText('lbl-fav-only', dict.favOnly);
 
-    setText('hero-badge', dict.heroBadge);
     const heroTitle = document.getElementById('hero-title');
     if (heroTitle) {
       heroTitle.textContent = '';
       heroTitle.append(document.createTextNode(dict.heroTitleLine1));
       heroTitle.append(document.createElement('br'));
-      const accent = document.createElement('span');
-      accent.className = 'text-[#CCFF00]';
-      accent.textContent = dict.heroTitleAccent;
-      heroTitle.append(accent);
+      heroTitle.append(document.createTextNode(dict.heroTitleLine2));
     }
-    setText('hero-desc', dict.heroDesc);
+
     setText('hero-explore-btn', dict.btnExplore);
     setText('random-kit-btn', dict.btnRandom);
     setText('spectrum-label', dict.spectrumLabel);
@@ -753,7 +783,10 @@
 
     document.querySelectorAll('.lg-txt').forEach((span) => {
       const slug = span.getAttribute('data-slug');
-      span.textContent = formatLeagueName(slug, currentLang);
+      const isShort = span.getAttribute('data-short') === 'true';
+      span.textContent = formatLeagueName(slug, currentLang, isShort);
+      const parentLabel = span.closest('label');
+      if (parentLabel) parentLabel.title = formatLeagueName(slug, currentLang, false);
       if (slug !== 'superlig' && slug !== 'other') {
         span.setAttribute('lang', 'en');
       } else {
@@ -796,7 +829,7 @@
     setText('modal-hue-desc', dict.modalHueDesc);
 
     updateTelemetry();
-    updateColorModeButton();
+    updateColorModeButtons();
     updateFavHeaderUI();
     renderHeroSpotlight();
     renderGrid();
@@ -818,7 +851,7 @@
     const sortSelect = document.getElementById('sort-select');
     if (sortSelect) sortSelect.value = 'default';
     colorMode = 'or';
-    updateColorModeButton();
+    updateColorModeButtons();
     updateFavHeaderUI();
     renderGrid();
   }
@@ -839,12 +872,12 @@
     const clearSearchBtn = document.getElementById('clear-search-btn');
     if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', !state.query);
 
-    updateAllLeaguesPill(state.leagues);
+    updateAllLeaguesTab(state.leagues);
     updateSpectrumUI(state.colors);
 
     if (!hasActive) {
       const hint = document.createElement('span');
-      hint.className = 'font-mono-tech text-[11px] text-neutral-400 uppercase tracking-wider';
+      hint.className = 'font-mono-tech text-[10px] text-neutral-500 uppercase tracking-[0.14em]';
       hint.textContent = dict.allShownHint;
       container.append(hint);
       return;
@@ -879,14 +912,14 @@
     if (state.colors.length > 1 && state.mode === 'and') {
       addChip(dict.modeChipAnd, () => {
         colorMode = 'or';
-        updateColorModeButton();
+        updateColorModeButtons();
         renderGrid();
       });
     }
 
     state.leagues.forEach((lg) => {
       const langAttr = (lg !== 'superlig' && lg !== 'other') ? 'en' : currentLang;
-      addChip(formatLeagueName(lg, currentLang), () => {
+      addChip(formatLeagueName(lg, currentLang, false), () => {
         const cb = document.querySelector(`.filter-league[value="${lg}"]`);
         if (cb) cb.checked = false;
         renderGrid();
@@ -918,12 +951,12 @@
     const isEnglishTeam = !hasTurkishChars(teamName);
 
     const article = document.createElement('article');
-    article.className = 'kit-item group rounded-2xl flex flex-col bg-[#111115] border border-[#1E1E26] hover:border-[#CCFF00]/75 transition-all duration-200';
+    article.className = 'kit-item group rounded-2xl flex flex-col bg-[#121216] border border-[#22222A] hover:border-[#CCFF00]/65 transition-all duration-200';
 
     // Media pedestal stage
     const mediaBtn = document.createElement('button');
     mediaBtn.type = 'button';
-    mediaBtn.className = `jersey-stage ${glowCls} relative aspect-[4/5] w-full overflow-hidden border-b border-[#1C1C24] cursor-pointer flex items-center justify-center p-5 text-left focus-visible:outline-2 focus-visible:outline-[#CCFF00] focus-visible:outline-inset`;
+    mediaBtn.className = `jersey-stage ${glowCls} relative aspect-[4/4.6] w-full border-b border-[#1D1D25] cursor-pointer flex items-end justify-center px-7 pt-7 pb-[46px] text-left focus-visible:outline-2 focus-visible:outline-[#CCFF00] focus-visible:outline-inset`;
     mediaBtn.setAttribute('aria-label', `${teamName} — ${kitNameLocalized} ${seasonText}`);
     mediaBtn.addEventListener('click', () => openKitModal(kit));
 
@@ -934,22 +967,18 @@
     img.decoding = 'async';
     img.referrerPolicy = 'no-referrer';
     img.className = isCutoutImage(imageUrl)
-      ? 'jersey-cutout-img h-full w-full object-contain object-center transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-[1.04]'
+      ? 'jersey-cutout-img max-h-[210px] h-full w-full object-contain object-bottom transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-[1.04]'
       : 'h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]';
     img.addEventListener('error', () => {
       img.src = FALLBACK_KIT_SVG;
     }, { once: true });
 
-    const shelf = document.createElement('span');
-    shelf.className = 'jersey-pedestal-shelf';
-    shelf.setAttribute('aria-hidden', 'true');
-
-    mediaBtn.append(img, shelf);
+    mediaBtn.append(img, createPedestal('card'));
 
     // Floating favorite button
     const favBtn = document.createElement('button');
     favBtn.type = 'button';
-    favBtn.className = 'absolute top-3 right-3 z-10 w-8 h-8 rounded-full flex items-center justify-center bg-[#0B0B0D]/80 backdrop-blur-sm border border-[#282834] hover:border-[#CCFF00] text-sm cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#CCFF00]';
+    favBtn.className = 'absolute top-3 right-3 z-10 w-8 h-8 rounded-full flex items-center justify-center bg-[#0B0B0D]/75 backdrop-blur-sm border border-[#2C2C36] hover:border-[#CCFF00] text-sm cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#CCFF00]';
     favBtn.classList.toggle('text-[#CCFF00]', isFav);
     favBtn.classList.toggle('text-neutral-300', !isFav);
     favBtn.setAttribute('aria-pressed', String(isFav));
@@ -964,50 +993,39 @@
     mediaShell.className = 'relative';
     mediaShell.append(mediaBtn, favBtn);
 
-    // Card content
+    // Compact 2-line architectural footer + 3 horizontal color pills
     const body = document.createElement('div');
-    body.className = 'p-4 flex flex-col justify-between flex-1 gap-3.5';
-
-    const topInfo = document.createElement('div');
-    topInfo.className = 'space-y-1';
-
-    const metaLine = document.createElement('div');
-    metaLine.className = 'flex items-center justify-between gap-2 font-mono-tech text-[10px] uppercase tracking-wider';
-
-    const leagueBadge = document.createElement('span');
-    leagueBadge.className = 'text-[#CCFF00] truncate';
-    if (leagueSlug !== 'superlig' && leagueSlug !== 'other') {
-      leagueBadge.setAttribute('lang', 'en');
-    }
-    leagueBadge.textContent = formatLeagueName(leagueSlug, currentLang);
-
-    const seasonSpan = document.createElement('span');
-    seasonSpan.className = 'text-neutral-400 tabular-nums shrink-0';
-    seasonSpan.textContent = seasonText;
-
-    metaLine.append(leagueBadge, seasonSpan);
+    body.className = 'px-4 py-3.5 flex flex-col justify-between flex-1 gap-2.5';
 
     const titleBtn = document.createElement('button');
     titleBtn.type = 'button';
-    titleBtn.className = 'text-left w-full pt-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#CCFF00]';
+    titleBtn.className = 'text-left w-full space-y-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#CCFF00]';
     titleBtn.addEventListener('click', () => openKitModal(kit));
 
-    const teamHeading = document.createElement('h3');
-    teamHeading.className = 'text-sm sm:text-base font-bold text-white uppercase tracking-tight truncate group-hover:text-[#CCFF00] transition-colors';
+    const line1 = document.createElement('div');
+    line1.className = 'font-mono-tech text-[11px] uppercase tracking-wider truncate';
+
+    const teamHeading = document.createElement('span');
+    teamHeading.className = 'font-bold text-white group-hover:text-[#CCFF00] transition-colors';
     if (isEnglishTeam) teamHeading.setAttribute('lang', 'en');
     teamHeading.textContent = teamName;
 
+    const metaTail = document.createElement('span');
+    metaTail.className = 'text-neutral-400';
+    if (leagueSlug !== 'superlig' && leagueSlug !== 'other') metaTail.setAttribute('lang', 'en');
+    metaTail.textContent = ` // ${seasonText} // ${formatLeagueName(leagueSlug, currentLang, true)}`;
+
+    line1.append(teamHeading, metaTail);
+
     const kitDesc = document.createElement('p');
-    kitDesc.className = 'text-[11px] text-neutral-400 uppercase tracking-wide mt-0.5 truncate';
+    kitDesc.className = 'font-mono-tech text-[10px] text-neutral-500 uppercase tracking-wider truncate';
     if (currentLang === 'en') kitDesc.setAttribute('lang', 'en');
     kitDesc.textContent = kitNameLocalized;
 
-    titleBtn.append(teamHeading, kitDesc);
-    topInfo.append(metaLine, titleBtn);
+    titleBtn.append(line1, kitDesc);
 
-    // Bottom bar: 3-dot Hue Matcher Outfit Preview + Direct Store Link
     const bottomRow = document.createElement('div');
-    bottomRow.className = 'flex items-center justify-between gap-2 pt-3 border-t border-[#1C1C24] font-mono-tech text-[10px] tracking-wider';
+    bottomRow.className = 'flex items-center justify-between gap-2 pt-2 border-t border-[#1D1D25] font-mono-tech text-[10px] tracking-wider';
 
     const paletteWrap = document.createElement('div');
     paletteWrap.className = 'flex items-center gap-1.5 min-w-0';
@@ -1016,16 +1034,11 @@
     const pairings = COLOR_META[primaryColor].pairings[currentLang];
     pairings.forEach((p) => {
       const pill = document.createElement('span');
-      pill.className = `w-3.5 h-2 rounded-full inline-block shrink-0 ${p.cls}`;
+      pill.className = `w-5 h-2 rounded-full inline-block shrink-0 ${p.cls}`;
       pill.title = `${p.slot}: ${p.label}`;
       pill.setAttribute('aria-hidden', 'true');
       paletteWrap.append(pill);
     });
-
-    const colorHint = document.createElement('span');
-    colorHint.className = 'text-neutral-400 uppercase truncate ml-1';
-    colorHint.textContent = colors.map((c) => formatColorLabel(c, currentLang)).join(' / ');
-    paletteWrap.append(colorHint);
 
     const actionsWrap = document.createElement('div');
     actionsWrap.className = 'flex items-center shrink-0';
@@ -1035,13 +1048,13 @@
       storeLink.href = storeUrl;
       storeLink.target = '_blank';
       storeLink.rel = 'noopener noreferrer';
-      storeLink.className = 'text-neutral-200 hover:text-[#CCFF00] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-[#CCFF00]';
+      storeLink.className = 'text-neutral-300 hover:text-[#CCFF00] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-[#CCFF00]';
       storeLink.textContent = dict.storeBtn;
       actionsWrap.append(storeLink);
     }
 
     bottomRow.append(paletteWrap, actionsWrap);
-    body.append(topInfo, bottomRow);
+    body.append(titleBtn, bottomRow);
     article.append(mediaShell, body);
     return article;
   }
@@ -1062,8 +1075,8 @@
           kit.kit_name,
           localizeKitName(kit.kit_name, 'tr'),
           localizeKitName(kit.kit_name, 'en'),
-          formatLeagueName(leagueSlug, 'tr'),
-          formatLeagueName(leagueSlug, 'en'),
+          formatLeagueName(leagueSlug, 'tr', false),
+          formatLeagueName(leagueSlug, 'en', false),
           kit.season,
           String(kit.season || '').replace('-', '/'),
           ...colors.map((c) => formatColorLabel(c, 'tr')),
@@ -1143,7 +1156,7 @@
 
     const stage = document.getElementById('modal-stage');
     if (stage) {
-      stage.className = `jersey-stage ${COLOR_META[primaryColor].glowClass} border-b md:border-b-0 md:border-r border-[#1E1E26] aspect-[4/5] md:aspect-auto flex items-center justify-center overflow-hidden p-6 sm:p-8`;
+      stage.className = `jersey-stage ${COLOR_META[primaryColor].glowClass} border-b md:border-b-0 md:border-r border-[#1E1E26] aspect-[4/5] md:aspect-auto flex items-end justify-center overflow-hidden px-6 pt-8 pb-[52px]`;
     }
 
     const img = document.getElementById('modal-img');
@@ -1155,7 +1168,7 @@
 
     const leagueEl = document.getElementById('modal-league');
     if (leagueEl) {
-      leagueEl.textContent = formatLeagueName(leagueSlug, currentLang);
+      leagueEl.textContent = formatLeagueName(leagueSlug, currentLang, false);
       leagueEl.setAttribute('lang', (leagueSlug !== 'superlig' && leagueSlug !== 'other') ? 'en' : currentLang);
     }
 
@@ -1182,7 +1195,7 @@
         chip.className = 'inline-flex items-center gap-2 rounded-lg border border-[#24242E] bg-[#0B0B0D] px-3 py-1.5 font-mono-tech text-[11px] uppercase tracking-wider';
 
         const dot = document.createElement('span');
-        dot.className = `w-3 h-3 rounded-full inline-block shrink-0 ${meta.swatchClass}`;
+        dot.className = `w-3 h-3 rounded-full inline-block shrink-0 modal-swatch-border ${meta.swatchClass}`;
         dot.setAttribute('aria-hidden', 'true');
 
         const label = document.createElement('span');
@@ -1326,11 +1339,19 @@
       });
     }
 
-    const colorModeBtn = document.getElementById('color-mode-toggle');
-    if (colorModeBtn) {
-      colorModeBtn.addEventListener('click', () => {
-        colorMode = colorMode === 'or' ? 'and' : 'or';
-        updateColorModeButton();
+    const orBtn = document.getElementById('color-mode-or-btn');
+    const andBtn = document.getElementById('color-mode-and-btn');
+    if (orBtn) {
+      orBtn.addEventListener('click', () => {
+        colorMode = 'or';
+        updateColorModeButtons();
+        renderGrid();
+      });
+    }
+    if (andBtn) {
+      andBtn.addEventListener('click', () => {
+        colorMode = 'and';
+        updateColorModeButtons();
         renderGrid();
       });
     }
@@ -1368,13 +1389,10 @@
 
     const mobileToggle = document.getElementById('mobile-filter-toggle');
     const dockExpandable = document.getElementById('dock-expandable');
-    const leagueDockRow = document.getElementById('league-dock-row');
-    if (mobileToggle && dockExpandable && leagueDockRow) {
+    if (mobileToggle && dockExpandable) {
       mobileToggle.addEventListener('click', () => {
         const isHidden = dockExpandable.classList.toggle('hidden');
         dockExpandable.classList.toggle('flex', !isHidden);
-        leagueDockRow.classList.toggle('hidden', isHidden);
-        leagueDockRow.classList.toggle('flex', !isHidden);
         mobileToggle.setAttribute('aria-expanded', String(!isHidden));
       });
     }
